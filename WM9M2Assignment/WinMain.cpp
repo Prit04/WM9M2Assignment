@@ -15,6 +15,8 @@
 #include "StaticMesh.h"
 #include "GamesEngineeringBase.h"
 
+#include "Camera.h"
+
 extern "C" {
     _declspec(dllexport) DWORD NvOptimusEnablement = 0x00000001; 
 }
@@ -80,16 +82,19 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
     GamesEngineeringBase::Timer timer;
     float t = 0;
 
+    Camera camera;
+    camera.init();
+
     while (true)
     {
         core.beginFrame();
         win.processMessages();
         if (win.keys[VK_ESCAPE]) break;
 
-        t += timer.dt();
+        float dt = timer.dt();
 
-        Vec3 from = Vec3(15.0f * cosf(t * 0.3f), 6.0f, 15.0f * sinf(t * 0.3f));
-        Matrix view = Matrix::LookAt(from, Vec3(0, 1, 0), Vec3(0, 1, 0));
+        camera.update(win, dt);
+        Matrix view = camera.getView();
         Matrix vp = projection.mul(view);
 
         core.beginRenderPass();   
