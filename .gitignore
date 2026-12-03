@@ -1,3 +1,18 @@
+# Visual Studio cache and user settings
+.vs/
+*.user
+*.suo
+
+# Build output
+x64/
+x86/
+Debug/
+Release/
+*.pdb
+*.ilk
+*.obj
+*.ipch
+
 # Prerequisites
 *.d
 
