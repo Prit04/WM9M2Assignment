@@ -14,4 +14,1062 @@
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
   </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Window.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="WinMain.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Core.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GEMLoader.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Math.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Mesh.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="PSOManager.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Shader.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="ShapeGeometry.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Shapes.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="StaticMesh.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="stb_image.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Texture.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Vertex.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Window.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GamesEngineeringBase.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="NormalPS.hlsl" />
+    <None Include="StaticVS.hlsl" />
+    <None Include="TexturedPS.hlsl" />
+    <None Include="Assets\Animated Low Poly Farm Animals\Animated Low Poly Farm Animals\Bull_dark.gem" />
+    <None Include="Assets\Animated Low Poly Farm Animals\Animated Low Poly Farm Animals\Bull_white.gem" />
+    <None Include="Assets\Animated Low Poly Farm Animals\Animated Low Poly Farm Animals\Cat_Dark.gem" />
+    <None Include="Assets\Animated Low Poly Farm Animals\Animated Low Poly Farm Animals\Cat_Orange.gem" />
+    <None Include="Assets\Animated Low Poly Farm Animals\Animated Low Poly Farm Animals\Cat_Siamese.gem" />
+    <None Include="Assets\Animated Low Poly Farm Animals\Animated Low Poly Farm Animals\Cow_brown.gem" />
+    <None Include="Assets\Animated Low Poly Farm Animals\Animated Low Poly Farm Animals\Cow_dark.gem" />
+    <None Include="Assets\Animated Low Poly Farm Animals\Animated Low Poly Farm Animals\Cow_white.gem" />
+    <None Include="Assets\Animated Low Poly Farm Animals\Animated Low Poly Farm Animals\Doberman.gem" />
+    <None Include="Assets\Animated Low Poly Farm Animals\Animated Low Poly Farm Animals\Duck_brown.gem" />
+    <None Include="Assets\Animated Low Poly Farm Animals\Animated Low Poly Farm Animals\Duck_mixed.gem" />
+    <None Include="Assets\Animated Low Poly Farm Animals\Animated Low Poly Farm Animals\Duck_white.gem" />
+    <None Include="Assets\Animated Low Poly Farm Animals\Animated Low Poly Farm Animals\Farmer.gem" />
+    <None Include="Assets\Animated Low Poly Farm Animals\Animated Low Poly Farm Animals\Goat_01.gem" />
+    <None Include="Assets\Animated Low Poly Farm Animals\Animated Low Poly Farm Animals\Goat_02.gem" />
+    <None Include="Assets\Animated Low Poly Farm Animals\Animated Low Poly Farm Animals\Hen_brown.gem" />
+    <None Include="Assets\Animated Low Poly Farm Animals\Animated Low Poly Farm Animals\Hen_white.gem" />
+    <None Include="Assets\Animated Low Poly Farm Animals\Animated Low Poly Farm Animals\Horse_01.gem" />
+    <None Include="Assets\Animated Low Poly Farm Animals\Animated Low Poly Farm Animals\Horse_02.gem" />
+    <None Include="Assets\Animated Low Poly Farm Animals\Animated Low Poly Farm Animals\Horse_03.gem" />
+    <None Include="Assets\Animated Low Poly Farm Animals\Animated Low Poly Farm Animals\Labrador.gem" />
+    <None Include="Assets\Animated Low Poly Farm Animals\Animated Low Poly Farm Animals\Pig.gem" />
+    <None Include="Assets\Animated Low Poly Farm Animals\Animated Low Poly Farm Animals\Rooster_brown.gem" />
+    <None Include="Assets\Animated Low Poly Farm Animals\Animated Low Poly Farm Animals\Rooster_dark.gem" />
+    <None Include="Assets\Animated Low Poly Farm Animals\Animated Low Poly Farm Animals\Sheep_01.gem" />
+    <None Include="Assets\Animated Low Poly Farm Animals\Animated Low Poly Farm Animals\Sheep_02.gem" />
+    <None Include="Assets\Animated Low Poly Farm Animals\Animated Low Poly Farm Animals\Sheep_03.gem" />
+    <None Include="Assets\Carbine\Carbine\Carbine.gem" />
+    <None Include="Assets\Containers\Containers\Containers.gem" />
+    <None Include="Assets\Trees\Trees\acacia.gem" />
+    <None Include="Assets\Trees\Trees\bamboo.gem" />
+    <None Include="Assets\Trees\Trees\banana1.gem" />
+    <None Include="Assets\Trees\Trees\banana1_LOD1.gem" />
+    <None Include="Assets\Trees\Trees\banana1_LOD2.gem" />
+    <None Include="Assets\Trees\Trees\banana1_LOD3.gem" />
+    <None Include="Assets\Trees\Trees\banana1_LOD4.gem" />
+    <None Include="Assets\Trees\Trees\banana1_LOD5.gem" />
+    <None Include="Assets\Trees\Trees\banana2.gem" />
+    <None Include="Assets\Trees\Trees\banana2_LOD1.gem" />
+    <None Include="Assets\Trees\Trees\banana2_LOD2.gem" />
+    <None Include="Assets\Trees\Trees\banana2_LOD3.gem" />
+    <None Include="Assets\Trees\Trees\banana2_LOD4.gem" />
+    <None Include="Assets\Trees\Trees\banana2_LOD5.gem" />
+    <None Include="Assets\Trees\Trees\banana3.gem" />
+    <None Include="Assets\Trees\Trees\banana3_LOD1.gem" />
+    <None Include="Assets\Trees\Trees\banana3_LOD2.gem" />
+    <None Include="Assets\Trees\Trees\banana3_LOD3.gem" />
+    <None Include="Assets\Trees\Trees\banana3_LOD4.gem" />
+    <None Include="Assets\Trees\Trees\banana3_LOD5.gem" />
+    <None Include="Assets\Trees\Trees\banana4.gem" />
+    <None Include="Assets\Trees\Trees\banana4_LOD1.gem" />
+    <None Include="Assets\Trees\Trees\banana4_LOD2.gem" />
+    <None Include="Assets\Trees\Trees\banana4_LOD3.gem" />
+    <None Include="Assets\Trees\Trees\banana4_LOD4.gem" />
+    <None Include="Assets\Trees\Trees\banana4_LOD5.gem" />
+    <None Include="Assets\Trees\Trees\bananaclump.gem" />
+    <None Include="Assets\Trees\Trees\beech.gem" />
+    <None Include="Assets\Trees\Trees\birch.gem" />
+    <None Include="Assets\Trees\Trees\curlypalm.gem" />
+    <None Include="Assets\Trees\Trees\Fir.gem" />
+    <None Include="Assets\Trees\Trees\flower1.gem" />
+    <None Include="Assets\Trees\Trees\flower4.gem" />
+    <None Include="Assets\Trees\Trees\juniper.gem" />
+    <None Include="Assets\Trees\Trees\maple.gem" />
+    <None Include="Assets\Trees\Trees\oak.gem" />
+    <None Include="Assets\Trees\Trees\pine1.gem" />
+    <None Include="Assets\Trees\Trees\pine2.gem" />
+    <None Include="Assets\Trees\Trees\pine3.gem" />
+    <None Include="Assets\Trees\Trees\pine4.gem" />
+    <None Include="Assets\Trees\Trees\stump.gem" />
+    <None Include="Assets\Trees\Trees\willow.gem" />
+    <None Include="Assets\TRex\TRex\TRex.gem" />
+    <None Include="Models\willow.gem" />
+    <None Include="Models\acacia.gem" />
+    <None Include="Models\bamboo.gem" />
+    <None Include="Models\banana1.gem" />
+    <None Include="Models\banana1_LOD1.gem" />
+    <None Include="Models\banana1_LOD2.gem" />
+    <None Include="Models\banana1_LOD3.gem" />
+    <None Include="Models\banana1_LOD4.gem" />
+    <None Include="Models\banana1_LOD5.gem" />
+    <None Include="Models\banana2.gem" />
+    <None Include="Models\banana2_LOD1.gem" />
+    <None Include="Models\banana2_LOD2.gem" />
+    <None Include="Models\banana2_LOD3.gem" />
+    <None Include="Models\banana2_LOD4.gem" />
+    <None Include="Models\banana2_LOD5.gem" />
+    <None Include="Models\banana3.gem" />
+    <None Include="Models\banana3_LOD1.gem" />
+    <None Include="Models\banana3_LOD2.gem" />
+    <None Include="Models\banana3_LOD3.gem" />
+    <None Include="Models\banana3_LOD4.gem" />
+    <None Include="Models\banana3_LOD5.gem" />
+    <None Include="Models\banana4.gem" />
+    <None Include="Models\banana4_LOD1.gem" />
+    <None Include="Models\banana4_LOD2.gem" />
+    <None Include="Models\banana4_LOD3.gem" />
+    <None Include="Models\banana4_LOD4.gem" />
+    <None Include="Models\banana4_LOD5.gem" />
+    <None Include="Models\bananaclump.gem" />
+    <None Include="Models\beech.gem" />
+    <None Include="Models\birch.gem" />
+    <None Include="Models\Bull_dark.gem" />
+    <None Include="Models\Bull_white.gem" />
+    <None Include="Models\Carbine.gem" />
+    <None Include="Models\Cat_Dark.gem" />
+    <None Include="Models\Cat_Orange.gem" />
+    <None Include="Models\Cat_Siamese.gem" />
+    <None Include="Models\Containers.gem" />
+    <None Include="Models\Cow_brown.gem" />
+    <None Include="Models\Cow_dark.gem" />
+    <None Include="Models\Cow_white.gem" />
+    <None Include="Models\curlypalm.gem" />
+    <None Include="Models\Doberman.gem" />
+    <None Include="Models\Duck_brown.gem" />
+    <None Include="Models\Duck_mixed.gem" />
+    <None Include="Models\Duck_white.gem" />
+    <None Include="Models\Farmer.gem" />
+    <None Include="Models\Fir.gem" />
+    <None Include="Models\flower1.gem" />
+    <None Include="Models\flower4.gem" />
+    <None Include="Models\Goat_01.gem" />
+    <None Include="Models\Goat_02.gem" />
+    <None Include="Models\Hen_brown.gem" />
+    <None Include="Models\Hen_white.gem" />
+    <None Include="Models\Horse_01.gem" />
+    <None Include="Models\Horse_02.gem" />
+    <None Include="Models\Horse_03.gem" />
+    <None Include="Models\juniper.gem" />
+    <None Include="Models\Labrador.gem" />
+    <None Include="Models\maple.gem" />
+    <None Include="Models\oak.gem" />
+    <None Include="Models\Pig.gem" />
+    <None Include="Models\pine1.gem" />
+    <None Include="Models\pine2.gem" />
+    <None Include="Models\pine3.gem" />
+    <None Include="Models\pine4.gem" />
+    <None Include="Models\Rooster_brown.gem" />
+    <None Include="Models\Rooster_dark.gem" />
+    <None Include="Models\Sheep_01.gem" />
+    <None Include="Models\Sheep_02.gem" />
+    <None Include="Models\Sheep_03.gem" />
+    <None Include="Models\stump.gem" />
+    <None Include="Models\TRex.gem" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="Assets\Carbine\Carbine\Textures\AC5_Albedo_alb.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Carbine\Carbine\Textures\AC5_Albedo_nh.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Carbine\Carbine\Textures\AC5_Albedo_rmax.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Carbine\Carbine\Textures\AC5_Bullet_Shell_Albedo_alb.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Carbine\Carbine\Textures\AC5_Bullet_Shell_Albedo_nh.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Carbine\Carbine\Textures\AC5_Bullet_Shell_Albedo_rmax.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Carbine\Carbine\Textures\AC5_Collimator_Albedo_alb.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Carbine\Carbine\Textures\AC5_Collimator_Albedo_nh.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Carbine\Carbine\Textures\AC5_Collimator_Albedo_rmax.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Carbine\Carbine\Textures\AC5_Collimator_Glass_Albedo_alb.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Carbine\Carbine\Textures\AC5_Collimator_Glass_Albedo_nh.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Carbine\Carbine\Textures\AC5_Collimator_Glass_Albedo_rmax.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Carbine\Carbine\Textures\arms_1_Albedo_alb.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Carbine\Carbine\Textures\arms_1_Albedo_nh.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Carbine\Carbine\Textures\arms_1_Albedo_rmax.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Containers\Containers\Textures\Blue_Base_color_alb.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Containers\Containers\Textures\Blue_Base_color_nh.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Containers\Containers\Textures\Blue_Base_color_rmax.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Containers\Containers\Textures\Green_Base_color_alb.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Containers\Containers\Textures\Green_Base_color_nh.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Containers\Containers\Textures\Green_Base_color_rmax.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Containers\Containers\Textures\Red_Base_color_alb.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Containers\Containers\Textures\Red_Base_color_nh.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Containers\Containers\Textures\Red_Base_color_rmax.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Containers\Containers\Textures\White_Base_color_alb.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Containers\Containers\Textures\White_Base_color_nh.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Containers\Containers\Textures\White_Base_color_rmax.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\acacia branch_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\acacia branch_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\acacia branch_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\bamboo branch_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\bamboo branch_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\bamboo branch_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\banana_plant_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\banana_plant_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\banana_plant_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\banana1_LOD5_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\banana1_LOD5_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\banana1_LOD5_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\banana2_LOD5_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\banana2_LOD5_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\banana2_LOD5_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\banana3_LOD5_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\banana3_LOD5_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\banana3_LOD5_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\banana4_LOD5_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\banana4_LOD5_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\banana4_LOD5_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\bark01_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\bark01_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\bark01_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\bark02_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\bark02_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\bark02_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\bark05_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\bark05_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\bark05_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\bark07_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\bark07_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\bark07_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\bark08_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\bark08_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\bark08_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\bark09_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\bark09_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\bark09_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\bark10_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\bark10_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\bark10_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\bark11_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\bark11_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\bark11_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\barkpalm_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\barkpalm_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\barkpalm_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\beech leaf_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\beech leaf_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\beech leaf_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\birch leaf_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\birch leaf_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\birch leaf_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\branch06_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\branch06_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\branch06_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\curly palm leaf_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\curly palm leaf_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\curly palm leaf_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\daisy leaf_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\daisy leaf_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\daisy leaf_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\fir branch_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\fir branch_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\fir branch_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\flower daisy_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\flower daisy_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\flower daisy_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\frond stem_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\frond stem_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\frond stem_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\juniper branch_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\juniper branch_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\juniper branch_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\leaf maple_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\leaf maple_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\leaf maple_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\mossybark02_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\mossybark02_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\mossybark02_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\oak leaf_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\oak leaf_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\oak leaf_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\palm07_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\palm07_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\palm07_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\pine branch_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\pine branch_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\pine branch_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\plant02_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\plant02_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\plant02_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\plant05_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\plant05_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\plant05_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\spruce branch_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\spruce branch_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\spruce branch_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\stump01_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\stump01_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\stump01_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\stump02_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\stump02_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\stump02_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\stump03_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\stump03_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\stump03_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\willow branch_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\willow branch_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\Trees\Trees\Textures\willow branch_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\TRex\TRex\Textures\T-rex_Base_Color_alb.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\TRex\TRex\Textures\T-rex_Base_Color_nh.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\TRex\TRex\Textures\T-rex_Base_Color_rmax.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\AC5_Albedo_alb.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\AC5_Albedo_nh.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\AC5_Albedo_rmax.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\AC5_Bullet_Shell_Albedo_alb.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\AC5_Bullet_Shell_Albedo_nh.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\AC5_Bullet_Shell_Albedo_rmax.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\AC5_Collimator_Albedo_alb.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\AC5_Collimator_Albedo_nh.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\AC5_Collimator_Albedo_rmax.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\AC5_Collimator_Glass_Albedo_alb.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\AC5_Collimator_Glass_Albedo_nh.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\AC5_Collimator_Glass_Albedo_rmax.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\acacia branch_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\acacia branch_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\acacia branch_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\arms_1_Albedo_alb.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\arms_1_Albedo_nh.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\arms_1_Albedo_rmax.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\bamboo branch_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\bamboo branch_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\bamboo branch_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\banana_plant_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\banana_plant_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\banana_plant_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\banana1_LOD5_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\banana1_LOD5_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\banana1_LOD5_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\banana2_LOD5_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\banana2_LOD5_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\banana2_LOD5_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\banana3_LOD5_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\banana3_LOD5_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\banana3_LOD5_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\banana4_LOD5_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\banana4_LOD5_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\banana4_LOD5_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\bark01_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\bark01_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\bark01_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\bark02_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\bark02_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\bark02_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\bark05_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\bark05_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\bark05_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\bark07_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\bark07_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\bark07_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\bark08_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\bark08_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\bark08_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\bark09_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\bark09_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\bark09_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\bark10_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\bark10_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\bark10_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\bark11_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\bark11_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\bark11_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\barkpalm_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\barkpalm_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\barkpalm_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\beech leaf_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\beech leaf_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\beech leaf_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\birch leaf_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\birch leaf_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\birch leaf_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\Blue_Base_color_alb.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\Blue_Base_color_nh.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\Blue_Base_color_rmax.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\branch06_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\branch06_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\branch06_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\curly palm leaf_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\curly palm leaf_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\curly palm leaf_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\daisy leaf_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\daisy leaf_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\daisy leaf_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\fir branch_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\fir branch_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\fir branch_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\flower daisy_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\flower daisy_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\flower daisy_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\frond stem_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\frond stem_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\frond stem_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\Green_Base_color_alb.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\Green_Base_color_nh.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\Green_Base_color_rmax.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\juniper branch_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\juniper branch_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\juniper branch_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\leaf maple_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\leaf maple_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\leaf maple_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\mossybark02_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\mossybark02_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\mossybark02_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\oak leaf_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\oak leaf_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\oak leaf_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\palm07_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\palm07_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\palm07_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\pine branch_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\pine branch_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\pine branch_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\plant02_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\plant02_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\plant02_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\plant05_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\plant05_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\plant05_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\Red_Base_color_alb.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\Red_Base_color_nh.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\Red_Base_color_rmax.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\spruce branch_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\spruce branch_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\spruce branch_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\stump01_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\stump01_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\stump01_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\stump02_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\stump02_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\stump02_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\stump03_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\stump03_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\stump03_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\T_Animalstextures_alb.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\T_Animalstextures_nh.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\T_Animalstextures_rmax.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\T-rex_Base_Color_alb.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\T-rex_Base_Color_nh.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\T-rex_Base_Color_rmax.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\White_Base_color_alb.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\White_Base_color_nh.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\White_Base_color_rmax.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\willow branch_ALB.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\willow branch_NH.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Models\Textures\willow branch_RMAX.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+  </ItemGroup>
 </Project>
