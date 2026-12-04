@@ -16,6 +16,7 @@
 #include "GamesEngineeringBase.h"
 
 #include "Camera.h"
+#include "Level.h"
 
 extern "C" {
     _declspec(dllexport) DWORD NvOptimusEnablement = 0x00000001; 
@@ -24,24 +25,10 @@ extern "C" {
 #define WIDTH 1024
 #define HEIGHT 1024
 
-#define TREE_FILE      "Models/acacia.gem"
-#define CONTAINER_FILE "Models/Containers.gem"
-
 static void setMatrices(ShaderManager& shaders, const std::string& shaderName, Matrix& world, Matrix& vp)
 {
     shaders.updateConstantVS(shaderName, "staticMeshBuffer", "W", &world);
     shaders.updateConstantVS(shaderName, "staticMeshBuffer", "VP", &vp);
-}
-
-static bool loadModel(StaticMesh& mesh, Core& core, const char* filename, TextureManager& textures)
-{
-    if (!TextureManager::fileExists(filename))
-    {
-        MessageBoxA(NULL, filename, "Model not found", MB_OK);
-        return false;
-    }
-    mesh.load(&core, filename, &textures);
-    return true;
 }
 
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine, int nCmdShow)
@@ -72,10 +59,12 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
     Plane ground;
     ground.init(&core);
 
-    StaticMesh tree;
-    bool haveTree = loadModel(tree, core, TREE_FILE, textures);
-    StaticMesh containers;
-    bool haveContainers = loadModel(containers, core, CONTAINER_FILE, textures);
+    Level level;
+    if (!level.load(&core, "Levels/level1.txt", &textures))
+    {
+        MessageBoxA(NULL, "Couldnt open lvl text file", "Level error", MB_OK);
+        return 1;
+    }
 
     Matrix projection = Matrix::Perspective(60.0f, (float)WIDTH / (float)HEIGHT, 0.1f, 1000.0f);
 
@@ -84,6 +73,8 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
 
     Camera camera;
     camera.init();
+    camera.position = level.playerStart;
+    camera.yaw = level.playerYaw;
 
     while (true)
     {
@@ -104,21 +95,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
         shaders.updateTexturePS(&core, TEXTURED_SHADER, "tex", groundTex);
         ground.draw(&core, &psos, &shaders);
 
-        if (haveTree)
-        {
-            Matrix treeWorld = Matrix::Translation(Vec3(-4.0f, 0.0f, 0.0f))
-                .mul(Matrix::Scale(Vec3(0.01f, 0.01f, 0.01f)));
-            setMatrices(shaders, TEXTURED_SHADER, treeWorld, vp);
-            tree.draw(&core, &psos, &shaders, &textures);
-        }
-
-        if (haveContainers)
-        {
-            Matrix containerWorld = Matrix::Translation(Vec3(5.0f, 0.0f, 0.0f))
-                .mul(Matrix::Scale(Vec3(0.01f, 0.01f, 0.01f)));
-            setMatrices(shaders, TEXTURED_SHADER, containerWorld, vp);
-            containers.draw(&core, &psos, &shaders, &textures);
-        }
+        level.draw(&core, &psos, &shaders, &textures, vp);
 
         core.finishFrame();
     }
