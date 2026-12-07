@@ -14,9 +14,9 @@
 #include "Texture.h"
 #include "StaticMesh.h"
 #include "GamesEngineeringBase.h"
-
 #include "Camera.h"
 #include "Level.h"
+#include "AnimatedModel.h"
 
 extern "C" {
     _declspec(dllexport) DWORD NvOptimusEnablement = 0x00000001; 
@@ -53,6 +53,14 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
     psos.createPSO(&core, STATIC_PSO, normalShader->vs, normalShader->ps,
         VertexLayoutCache::getStaticLayout());
 
+    if (!shaders.load(&core, ANIMATED_SHADER, "AnimatedVS.hlsl", "TexturedPS.hlsl"))
+    {
+        return 1;
+    }
+    Shader* animatedShader = shaders.find(ANIMATED_SHADER);
+    psos.createPSO(&core, ANIMATED_PSO, animatedShader->vs, animatedShader->ps,
+        VertexLayoutCache::getAnimatedLayout());
+
     TextureManager textures;
     int groundTex = textures.load(&core, "Models/Textures/mossybark02_ALB.png");
 
@@ -66,10 +74,17 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
         return 1;
     }
 
+    AnimatedModel trexModel;
+    AnimationInstance trex;
+    bool haveTrex = level.hasTrex && trexModel.load(&core, level.trexModelFile, &textures);
+    if (haveTrex)
+    {
+        trex.init(&trexModel.animation);
+    }
+
     Matrix projection = Matrix::Perspective(60.0f, (float)WIDTH / (float)HEIGHT, 0.1f, 1000.0f);
 
     GamesEngineeringBase::Timer timer;
-    float t = 0;
 
     Camera camera;
     camera.init();
@@ -96,6 +111,12 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
         ground.draw(&core, &psos, &shaders);
 
         level.draw(&core, &psos, &shaders, &textures, vp);
+
+        if (haveTrex)
+        {
+            trex.update("Run", dt);
+            trexModel.draw(&core, &psos, &shaders, &textures, &trex, level.trexWorld, vp);
+        }
 
         core.finishFrame();
     }

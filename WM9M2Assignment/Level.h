@@ -22,7 +22,11 @@ public:
     std::vector<LevelObject> objects;
 
     Vec3 playerStart = Vec3(0.0f, 1.7f, 0.0f);
-    float playerYaw = 0.0f;                     
+    float playerYaw = 0.0f;     
+
+    bool hasTrex = false;
+    std::string trexModelFile;
+    Matrix trexWorld;
 
     bool load(Core* core, const std::string& filename, TextureManager* textures)
     {
@@ -59,6 +63,16 @@ public:
             {
                 playerStart = Vec3(x, y, z);
                 playerYaw = rotRadians;
+                continue;
+            }
+
+            if (type == "trex")
+            {
+                hasTrex = true;
+                trexModelFile = model;
+                trexWorld = Matrix::Translation(Vec3(x, y, z))
+                    .mul(Matrix::RotationY(rotRadians))
+                    .mul(Matrix::Scale(Vec3(scale, scale, scale)));
                 continue;
             }
 

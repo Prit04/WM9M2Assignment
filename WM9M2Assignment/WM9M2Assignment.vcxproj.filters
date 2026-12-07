@@ -71,6 +71,12 @@
     <ClInclude Include="Level.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="Animation.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="AnimatedModel.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="NormalPS.hlsl" />
@@ -220,6 +226,7 @@
     <None Include="Models\Sheep_03.gem" />
     <None Include="Models\stump.gem" />
     <None Include="Models\TRex.gem" />
+    <None Include="AnimatedVS.hlsl" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="Assets\Carbine\Carbine\Textures\AC5_Albedo_alb.png">

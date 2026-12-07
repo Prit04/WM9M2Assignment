@@ -1,6 +1,7 @@
 # Game - level 1
 # type      model                     x       y      z      rotY(deg)  scale
 player      -                         0.0     1.7    -20.0  0          1
+trex        Models/TRex.gem           0.0     0.0    25.0   0          0.01
 
 # Container yard
 static      Models/Containers.gem     12.0    0.0    10.0   0          0.01
