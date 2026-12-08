@@ -26,7 +26,9 @@ public:
 
     bool hasTrex = false;
     std::string trexModelFile;
-    Matrix trexWorld;
+    Vec3 trexStart;
+    float trexYaw = 0.0f;
+    float trexScale = 0.01f;
 
     bool load(Core* core, const std::string& filename, TextureManager* textures)
     {
@@ -70,9 +72,9 @@ public:
             {
                 hasTrex = true;
                 trexModelFile = model;
-                trexWorld = Matrix::Translation(Vec3(x, y, z))
-                    .mul(Matrix::RotationY(rotRadians))
-                    .mul(Matrix::Scale(Vec3(scale, scale, scale)));
+                trexStart = Vec3(x, y, z);
+                trexYaw = rotRadians;
+                trexScale = scale;
                 continue;
             }
 

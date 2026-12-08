@@ -17,6 +17,7 @@
 #include "Camera.h"
 #include "Level.h"
 #include "AnimatedModel.h"
+#include "TRexController.h"
 
 extern "C" {
     _declspec(dllexport) DWORD NvOptimusEnablement = 0x00000001; 
@@ -75,11 +76,11 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
     }
 
     AnimatedModel trexModel;
-    AnimationInstance trex;
+    TRexController trex;
     bool haveTrex = level.hasTrex && trexModel.load(&core, level.trexModelFile, &textures);
     if (haveTrex)
     {
-        trex.init(&trexModel.animation);
+        trex.init(&trexModel.animation, level.trexStart, level.trexYaw, level.trexScale);
     }
 
     Matrix projection = Matrix::Perspective(60.0f, (float)WIDTH / (float)HEIGHT, 0.1f, 1000.0f);
@@ -114,8 +115,11 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
 
         if (haveTrex)
         {
-            trex.update("Run", dt);
-            trexModel.draw(&core, &psos, &shaders, &textures, &trex, level.trexWorld, vp);
+            if (win.keys['K']) trex.takeDamage(1000.0f);   // temp test for the death animation until shooting is added
+
+            trex.update(dt, camera.position);
+            Matrix trexWorld = trex.getWorld();
+            trexModel.draw(&core, &psos, &shaders, &textures, &trex.instance, trexWorld, vp);
         }
 
         core.finishFrame();
