@@ -9,7 +9,8 @@ class StaticMesh
 {
 public:
     std::vector<Mesh*> meshes;
-    std::vector<std::string> textureFilenames;   
+    std::vector<std::string> textureFilenames;  
+    float maxHeight = 0.0f;
 
     void load(Core* core, const std::string& filename, TextureManager* textures)
     {
@@ -24,6 +25,7 @@ public:
             {
                 STATIC_VERTEX v;
                 memcpy(&v, &gemmeshes[i].verticesStatic[j], sizeof(STATIC_VERTEX));
+                if (v.pos.y > maxHeight) maxHeight = v.pos.y;
                 vertices.push_back(v);
             }
 

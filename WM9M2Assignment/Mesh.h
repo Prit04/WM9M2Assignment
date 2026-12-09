@@ -31,6 +31,22 @@ public:
         static const D3D12_INPUT_LAYOUT_DESC desc = { inputLayoutAnimated, 6 };
         return desc;
     }
+
+    static const D3D12_INPUT_LAYOUT_DESC& getStaticInstancedLayout()
+    {
+        static const D3D12_INPUT_ELEMENT_DESC inputLayoutInstanced[] = {
+            { "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT,    0, D3D12_APPEND_ALIGNED_ELEMENT, D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA, 0 },
+            { "NORMAL",   0, DXGI_FORMAT_R32G32B32_FLOAT,    0, D3D12_APPEND_ALIGNED_ELEMENT, D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA, 0 },
+            { "TANGENT",  0, DXGI_FORMAT_R32G32B32A32_FLOAT, 0, D3D12_APPEND_ALIGNED_ELEMENT, D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA, 0 },
+            { "TEXCOORD", 0, DXGI_FORMAT_R32G32_FLOAT,       0, D3D12_APPEND_ALIGNED_ELEMENT, D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA, 0 },
+            { "WORLD",    0, DXGI_FORMAT_R32G32B32A32_FLOAT, 1, D3D12_APPEND_ALIGNED_ELEMENT, D3D12_INPUT_CLASSIFICATION_PER_INSTANCE_DATA, 1 },
+            { "WORLD",    1, DXGI_FORMAT_R32G32B32A32_FLOAT, 1, D3D12_APPEND_ALIGNED_ELEMENT, D3D12_INPUT_CLASSIFICATION_PER_INSTANCE_DATA, 1 },
+            { "WORLD",    2, DXGI_FORMAT_R32G32B32A32_FLOAT, 1, D3D12_APPEND_ALIGNED_ELEMENT, D3D12_INPUT_CLASSIFICATION_PER_INSTANCE_DATA, 1 },
+            { "WORLD",    3, DXGI_FORMAT_R32G32B32A32_FLOAT, 1, D3D12_APPEND_ALIGNED_ELEMENT, D3D12_INPUT_CLASSIFICATION_PER_INSTANCE_DATA, 1 },
+        };
+        static const D3D12_INPUT_LAYOUT_DESC desc = { inputLayoutInstanced, 8 };
+        return desc;
+    }
 };
 
 class Mesh
@@ -112,5 +128,14 @@ public:
         core->getCommandList()->IASetVertexBuffers(0, 1, &vbView);
         core->getCommandList()->IASetIndexBuffer(&ibView);
         core->getCommandList()->DrawIndexedInstanced(numMeshIndices, 1, 0, 0, 0);
+    }
+
+    void drawInstanced(Core* core, D3D12_VERTEX_BUFFER_VIEW& instanceView, int instanceCount)
+    {
+        D3D12_VERTEX_BUFFER_VIEW views[2] = { vbView, instanceView };
+        core->getCommandList()->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+        core->getCommandList()->IASetVertexBuffers(0, 2, views);
+        core->getCommandList()->IASetIndexBuffer(&ibView);
+        core->getCommandList()->DrawIndexedInstanced(numMeshIndices, instanceCount, 0, 0, 0);
     }
 };

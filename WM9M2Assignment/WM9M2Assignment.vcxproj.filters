@@ -80,6 +80,9 @@
     <ClInclude Include="TRexController.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="Instancing.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="NormalPS.hlsl" />
@@ -230,6 +233,7 @@
     <None Include="Models\stump.gem" />
     <None Include="Models\TRex.gem" />
     <None Include="AnimatedVS.hlsl" />
+    <None Include="InstancedVS.hlsl" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="Assets\Carbine\Carbine\Textures\AC5_Albedo_alb.png">

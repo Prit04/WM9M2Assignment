@@ -37,7 +37,7 @@ public:
     {
         switch (state)
         {
-        case TRexState::Idle:   return "Idle";
+        case TRexState::Idle:   return "idle2";
         case TRexState::Roar:   return "roar";
         case TRexState::Run:    return "Run";
         case TRexState::Attack: return "attack";

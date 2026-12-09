@@ -62,6 +62,14 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
     psos.createPSO(&core, ANIMATED_PSO, animatedShader->vs, animatedShader->ps,
         VertexLayoutCache::getAnimatedLayout());
 
+    if (!shaders.load(&core, INSTANCED_SHADER, "InstancedVS.hlsl", "TexturedPS.hlsl"))
+    {
+        return 1;
+    }
+    Shader* instancedShader = shaders.find(INSTANCED_SHADER);
+    psos.createPSO(&core, INSTANCED_PSO, instancedShader->vs, instancedShader->ps,
+        VertexLayoutCache::getStaticInstancedLayout());
+
     TextureManager textures;
     int groundTex = textures.load(&core, "Models/Textures/mossybark02_ALB.png");
 
@@ -92,6 +100,8 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
     camera.position = level.playerStart;
     camera.yaw = level.playerYaw;
 
+    float totalTime = 0.0f;
+
     while (true)
     {
         core.beginFrame();
@@ -99,6 +109,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
         if (win.keys[VK_ESCAPE]) break;
 
         float dt = timer.dt();
+        totalTime += dt;
 
         camera.update(win, dt);
         Matrix view = camera.getView();
@@ -111,7 +122,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
         shaders.updateTexturePS(&core, TEXTURED_SHADER, "tex", groundTex);
         ground.draw(&core, &psos, &shaders);
 
-        level.draw(&core, &psos, &shaders, &textures, vp);
+        level.draw(&core, &psos, &shaders, &textures, vp, totalTime);
 
         if (haveTrex)
         {
