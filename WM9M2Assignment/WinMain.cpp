@@ -41,7 +41,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
     core.init(win.hwnd, WIDTH, HEIGHT);
 
     ShaderManager shaders;
-    if (!shaders.load(&core, TEXTURED_SHADER, "StaticVS.hlsl", "TexturedPS.hlsl") ||
+    if (!shaders.load(&core, TEXTURED_SHADER, "StaticVS.hlsl", "LitPS.hlsl") ||
         !shaders.load(&core, STATIC_SHADER, "StaticVS.hlsl", "NormalPS.hlsl"))
     {
         return 1; 
@@ -54,7 +54,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
     psos.createPSO(&core, STATIC_PSO, normalShader->vs, normalShader->ps,
         VertexLayoutCache::getStaticLayout());
 
-    if (!shaders.load(&core, ANIMATED_SHADER, "AnimatedVS.hlsl", "TexturedPS.hlsl"))
+    if (!shaders.load(&core, ANIMATED_SHADER, "AnimatedVS.hlsl", "LitPS.hlsl"))
     {
         return 1;
     }
@@ -62,7 +62,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
     psos.createPSO(&core, ANIMATED_PSO, animatedShader->vs, animatedShader->ps,
         VertexLayoutCache::getAnimatedLayout());
 
-    if (!shaders.load(&core, INSTANCED_SHADER, "InstancedVS.hlsl", "TexturedPS.hlsl"))
+    if (!shaders.load(&core, INSTANCED_SHADER, "InstancedVS.hlsl", "LitPS.hlsl"))
     {
         return 1;
     }
@@ -120,6 +120,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
         Matrix groundWorld = Matrix::Scale(Vec3(4.0f, 1.0f, 4.0f));
         setMatrices(shaders, TEXTURED_SHADER, groundWorld, vp);
         shaders.updateTexturePS(&core, TEXTURED_SHADER, "tex", groundTex);
+        sceneLighting().apply(&shaders, TEXTURED_SHADER);
         ground.draw(&core, &psos, &shaders);
 
         level.draw(&core, &psos, &shaders, &textures, vp, totalTime);

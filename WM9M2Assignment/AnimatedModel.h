@@ -5,6 +5,7 @@
 #include "Shader.h"
 #include "PSOManager.h"
 #include "Texture.h"
+#include "Lighting.h"
 #include <cstring>
 #include <string>
 #include <vector>
@@ -92,6 +93,7 @@ public:
         shaders->updateConstantVS(ANIMATED_SHADER, "animatedMeshBuffer", "W", &world);
         shaders->updateConstantVS(ANIMATED_SHADER, "animatedMeshBuffer", "VP", &vp);
         shaders->updateConstantVS(ANIMATED_SHADER, "animatedMeshBuffer", "bones", instance->matrices);
+        sceneLighting().apply(shaders, ANIMATED_SHADER);
         shaders->apply(core, ANIMATED_SHADER);
         psos->bind(core, ANIMATED_PSO);
         for (int i = 0; i < meshes.size(); i++)

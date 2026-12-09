@@ -2,6 +2,7 @@
 #include "GEMLoader.h"
 #include "Shapes.h"
 #include "Texture.h"
+#include "Lighting.h"
 #include <string>
 #include <vector>
 
@@ -39,6 +40,7 @@ public:
 
     void draw(Core* core, PSOManager* psos, ShaderManager* shaders, TextureManager* textures)
     {
+        sceneLighting().apply(shaders, TEXTURED_SHADER);
         shaders->apply(core, TEXTURED_SHADER);
         psos->bind(core, TEXTURED_PSO);
         for (int i = 0; i < meshes.size(); i++)

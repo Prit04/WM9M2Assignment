@@ -83,6 +83,9 @@
     <ClInclude Include="Instancing.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="Lighting.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="NormalPS.hlsl" />
@@ -234,6 +237,7 @@
     <None Include="Models\TRex.gem" />
     <None Include="AnimatedVS.hlsl" />
     <None Include="InstancedVS.hlsl" />
+    <None Include="LitPS.hlsl" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="Assets\Carbine\Carbine\Textures\AC5_Albedo_alb.png">

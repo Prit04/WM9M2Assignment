@@ -52,6 +52,7 @@ public:
         shaders->updateConstantVS(INSTANCED_SHADER, "instancedMeshBuffer", "time", &time);
         shaders->updateConstantVS(INSTANCED_SHADER, "instancedMeshBuffer", "swayStrength", &sway);
         shaders->updateConstantVS(INSTANCED_SHADER, "instancedMeshBuffer", "swayHeight", &swayHeight);
+        sceneLighting().apply(shaders, INSTANCED_SHADER);
         shaders->apply(core, INSTANCED_SHADER);
         psos->bind(core, INSTANCED_PSO);
         for (int i = 0; i < model->meshes.size(); i++)

@@ -151,6 +151,7 @@
     <ClInclude Include="GEMLoader.h" />
     <ClInclude Include="Instancing.h" />
     <ClInclude Include="Level.h" />
+    <ClInclude Include="Lighting.h" />
     <ClInclude Include="Math.h" />
     <ClInclude Include="Mesh.h" />
     <ClInclude Include="PSOManager.h" />
@@ -616,6 +617,11 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="InstancedVS.hlsl">
+      <FileType>Document</FileType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="LitPS.hlsl">
       <FileType>Document</FileType>
     </None>
   </ItemGroup>
