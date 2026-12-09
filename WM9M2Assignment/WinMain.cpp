@@ -101,6 +101,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
     camera.yaw = level.playerYaw;
 
     float totalTime = 0.0f;
+    float sunAngle = 0.6f;
 
     while (true)
     {
@@ -112,6 +113,13 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
         totalTime += dt;
 
         camera.update(win, dt);
+
+        if (win.keys['L'])
+        {
+            sunAngle += dt * 0.8f;   // about 0.8 radians per second
+        }
+        sceneLighting().sunDirection = Vec3(cosf(sunAngle) * 0.6f, -0.75f, sinf(sunAngle) * 0.6f);
+
         Matrix view = camera.getView();
         Matrix vp = projection.mul(view);
 
