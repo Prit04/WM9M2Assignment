@@ -71,7 +71,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
         VertexLayoutCache::getStaticInstancedLayout());
 
     TextureManager textures;
-    int groundTex = textures.load(&core, "Models/Textures/mossybark02_ALB.png");
+    int groundMaterial = createMaterialTable(&core, &textures, "Models/Textures/mossybark02_ALB.png", "Models/Textures/mossybark02_NH.png");
 
     Plane ground;
     ground.init(&core);
@@ -102,6 +102,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
 
     float totalTime = 0.0f;
     float sunAngle = 0.6f;
+    bool nWasDown = false;
 
     while (true)
     {
@@ -120,6 +121,14 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
         }
         sceneLighting().sunDirection = Vec3(cosf(sunAngle) * 0.6f, -0.75f, sinf(sunAngle) * 0.6f);
 
+        // n key toggle normal mapping
+        bool nDown = win.keys['N'];
+        if (nDown && !nWasDown)
+        {
+            sceneLighting().normalMapping = (sceneLighting().normalMapping > 0.5f) ? 0.0f : 1.0f;
+        }
+        nWasDown = nDown;
+
         Matrix view = camera.getView();
         Matrix vp = projection.mul(view);
 
@@ -127,7 +136,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
 
         Matrix groundWorld = Matrix::Scale(Vec3(4.0f, 1.0f, 4.0f));
         setMatrices(shaders, TEXTURED_SHADER, groundWorld, vp);
-        shaders.updateTexturePS(&core, TEXTURED_SHADER, "tex", groundTex);
+        shaders.updateTexturePS(&core, TEXTURED_SHADER, "tex", groundMaterial);
         sceneLighting().apply(&shaders, TEXTURED_SHADER);
         ground.draw(&core, &psos, &shaders);
 

@@ -152,6 +152,7 @@
     <ClInclude Include="Instancing.h" />
     <ClInclude Include="Level.h" />
     <ClInclude Include="Lighting.h" />
+    <ClInclude Include="MaterialTable.h" />
     <ClInclude Include="Math.h" />
     <ClInclude Include="Mesh.h" />
     <ClInclude Include="PSOManager.h" />

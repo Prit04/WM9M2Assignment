@@ -57,7 +57,7 @@ public:
         psos->bind(core, INSTANCED_PSO);
         for (int i = 0; i < model->meshes.size(); i++)
         {
-            shaders->updateTexturePS(core, INSTANCED_SHADER, "tex", textures->find(model->textureFilenames[i]));
+            shaders->updateTexturePS(core, INSTANCED_SHADER, "tex", model->materialTables[i]);
             model->meshes[i]->drawInstanced(core, instanceView, (int)worlds.size());
         }
     }

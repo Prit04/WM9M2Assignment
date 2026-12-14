@@ -6,6 +6,7 @@
 #include "PSOManager.h"
 #include "Texture.h"
 #include "Lighting.h"
+#include "MaterialTable.h"
 #include <cstring>
 #include <string>
 #include <vector>
@@ -18,6 +19,7 @@ class AnimatedModel
 public:
     std::vector<Mesh*> meshes;
     std::vector<std::string> textureFilenames;
+	std::vector<int> materialTables;
     Animation animation;
 
     bool load(Core* core, const std::string& filename, TextureManager* textures)
@@ -42,8 +44,10 @@ public:
                 memcpy(&v, &gemmeshes[i].verticesAnimated[j], sizeof(ANIMATED_VERTEX));
                 vertices.push_back(v);
             }
-            textureFilenames.push_back(gemmeshes[i].material.find("albedo").getValue());
-            textures->load(core, textureFilenames[i], true);
+            std::string albedoFile = gemmeshes[i].material.find("albedo").getValue();
+            std::string normalFile = gemmeshes[i].material.find("nh").getValue();
+            textureFilenames.push_back(albedoFile);
+            materialTables.push_back(createMaterialTable(core, textures, albedoFile, normalFile));
             mesh->init(core, vertices, gemmeshes[i].indices);
             meshes.push_back(mesh);
         }
@@ -98,7 +102,7 @@ public:
         psos->bind(core, ANIMATED_PSO);
         for (int i = 0; i < meshes.size(); i++)
         {
-            shaders->updateTexturePS(core, ANIMATED_SHADER, "tex", textures->find(textureFilenames[i]));
+            shaders->updateTexturePS(core, ANIMATED_SHADER, "tex", materialTables[i]);
             meshes[i]->draw(core);
         }
     }

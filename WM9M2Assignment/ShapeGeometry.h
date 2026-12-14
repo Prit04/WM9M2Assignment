@@ -12,6 +12,11 @@ inline void buildPlane(std::vector<STATIC_VERTEX>& vertices, std::vector<unsigne
     vertices.push_back(addVertex(Vec3(15, 0, 15), Vec3(0, 1, 0), 1, 1));     
     indices.push_back(2); indices.push_back(1); indices.push_back(0);
     indices.push_back(1); indices.push_back(2); indices.push_back(3);
+
+    for (int i = 0; i < vertices.size(); i++)
+    {
+        vertices[i].tangent = Vec4(1.0f, 0.0f, 0.0f, -1.0f);
+    }
 }
 
 inline void buildCube(std::vector<STATIC_VERTEX>& vertices, std::vector<unsigned int>& indices)

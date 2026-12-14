@@ -3,6 +3,7 @@
 #include "Shapes.h"
 #include "Texture.h"
 #include "Lighting.h"
+#include "MaterialTable.h"
 #include <string>
 #include <vector>
 
@@ -10,7 +11,8 @@ class StaticMesh
 {
 public:
     std::vector<Mesh*> meshes;
-    std::vector<std::string> textureFilenames;  
+    std::vector<std::string> textureFilenames;
+    std::vector<int> materialTables;
     float maxHeight = 0.0f;
 
     void load(Core* core, const std::string& filename, TextureManager* textures)
@@ -30,8 +32,10 @@ public:
                 vertices.push_back(v);
             }
 
-            textureFilenames.push_back(gemmeshes[i].material.find("albedo").getValue());
-            textures->load(core, textureFilenames[i], true);
+			std::string albedoFile = gemmeshes[i].material.find("albedo").getValue();
+			std::string normalFile = gemmeshes[i].material.find("nh").getValue();
+            textureFilenames.push_back(albedoFile);
+			materialTables.push_back(createMaterialTable(core, textures, albedoFile, normalFile));
 
             mesh->init(core, vertices, gemmeshes[i].indices);
             meshes.push_back(mesh);
