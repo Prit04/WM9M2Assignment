@@ -20,6 +20,9 @@
 #include "TRexController.h"
 #include "Benchmark.h"
 
+#define SKY_SHADER "Sky"
+#define SKY_PSO    "SkyPSO"
+
 extern "C" {
     _declspec(dllexport) DWORD NvOptimusEnablement = 0x00000001; 
 }
@@ -73,6 +76,17 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
     psos.createPSO(&core, INSTANCED_PSO, instancedShader->vs, instancedShader->ps,
         VertexLayoutCache::getStaticInstancedLayout());
 
+    if (!shaders.load(&core, SKY_SHADER, "SkyVS.hlsl", "SkyPS.hlsl"))
+    {
+        return 1;
+    }
+    Shader* skyShader = shaders.find(SKY_SHADER);
+    psos.createPSO(&core, SKY_PSO, skyShader->vs, skyShader->ps,
+        VertexLayoutCache::getStaticLayout());
+
+    Sphere skyDome;
+    skyDome.init(&core, 32, 64, 1.0f);
+
     TextureManager textures;
     int groundMaterial = createMaterialTable(&core, &textures, "Models/Textures/mossybark02_ALB.png", "Models/Textures/mossybark02_NH.png");
 
@@ -98,6 +112,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
     bench.init();
     bench.loadSeconds = loadTimer.dt();
 	bench.countScene(level, haveTrex ? trexModel.meshes.size() : 0);
+    bench.drawCalls += 1;
 
     Matrix projection = Matrix::Perspective(60.0f, (float)WIDTH / (float)HEIGHT, 0.1f, 1000.0f);
 
@@ -209,6 +224,11 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
             Matrix trexWorld = trex.getWorld();
             trexModel.draw(&core, &psos, &shaders, &textures, &trex.instance, trexWorld, vp);
         }
+
+        // skydome
+        Matrix skyWorld = Matrix::Translation(camera.position).mul(Matrix::Scale(Vec3(500.0f, 500.0f, 500.0f)));   // centred on the camera so its never reachable
+        setMatrices(shaders, SKY_SHADER, skyWorld, vp);
+        skyDome.draw(&core, &psos, &shaders, SKY_SHADER, SKY_PSO);
 
         core.finishFrame();
     }

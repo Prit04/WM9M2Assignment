@@ -247,6 +247,8 @@
     <None Include="AnimatedVS.hlsl" />
     <None Include="InstancedVS.hlsl" />
     <None Include="LitPS.hlsl" />
+    <None Include="SkyVS.hlsl" />
+    <None Include="SkyPS.hlsl" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="Assets\Carbine\Carbine\Textures\AC5_Albedo_alb.png">
