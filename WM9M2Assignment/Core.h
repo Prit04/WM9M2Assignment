@@ -104,6 +104,8 @@ public:
     ID3D12CommandQueue* copyQueue;
     ID3D12CommandQueue* computeQueue;
     IDXGISwapChain3* swapchain;
+	int syncInterval = 1;
+    bool tearingSupported = false;
 
     ID3D12CommandAllocator* graphicsCommandAllocator[2];
     ID3D12GraphicsCommandList4* graphicsCommandList[2];
@@ -237,6 +239,13 @@ public:
         serialized->Release();
         if (rootSigError) rootSigError->Release();
 
+        BOOL allowTearing = FALSE;
+        if (SUCCEEDED(factory->CheckFeatureSupport(DXGI_FEATURE_PRESENT_ALLOW_TEARING,
+            &allowTearing, sizeof(allowTearing))))
+        {
+            tearingSupported = (allowTearing == TRUE);
+        }
+
         DXGI_SWAP_CHAIN_DESC1 scDesc = {};
         scDesc.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
         scDesc.Width = width;
@@ -246,6 +255,7 @@ public:
         scDesc.BufferUsage = DXGI_USAGE_RENDER_TARGET_OUTPUT;
         scDesc.BufferCount = 2;
         scDesc.SwapEffect = DXGI_SWAP_EFFECT_FLIP_DISCARD;
+        scDesc.Flags = tearingSupported ? DXGI_SWAP_CHAIN_FLAG_ALLOW_TEARING : 0;
 
         IDXGISwapChain1* swapChain1;
         factory->CreateSwapChainForHwnd(graphicsQueue, hwnd, &scDesc, NULL, NULL, &swapChain1);
@@ -449,6 +459,7 @@ public:
         D3D12_RESOURCE_STATE_PRESENT, getCommandList());
         runCommandList();
         graphicsQueueFence[frameIndex].signal(graphicsQueue);
-        swapchain->Present(1, 0);
+        UINT presentFlags = (syncInterval == 0 && tearingSupported) ? DXGI_PRESENT_ALLOW_TEARING : 0;
+        swapchain->Present(syncInterval, presentFlags);
     }
 };

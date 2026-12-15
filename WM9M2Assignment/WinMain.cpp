@@ -18,6 +18,7 @@
 #include "Level.h"
 #include "AnimatedModel.h"
 #include "TRexController.h"
+#include "Benchmark.h"
 
 extern "C" {
     _declspec(dllexport) DWORD NvOptimusEnablement = 0x00000001; 
@@ -34,6 +35,8 @@ static void setMatrices(ShaderManager& shaders, const std::string& shaderName, M
 
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine, int nCmdShow)
 {
+    GamesEngineeringBase::Timer loadTimer;
+
     Window win;
     win.create(WIDTH, HEIGHT, "Game");
 
@@ -91,6 +94,11 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
         trex.init(&trexModel.animation, level.trexStart, level.trexYaw, level.trexScale);
     }
 
+    Benchmark bench;
+    bench.init();
+    bench.loadSeconds = loadTimer.dt();
+	bench.countScene(level, haveTrex ? trexModel.meshes.size() : 0);
+
     Matrix projection = Matrix::Perspective(60.0f, (float)WIDTH / (float)HEIGHT, 0.1f, 1000.0f);
 
     GamesEngineeringBase::Timer timer;
@@ -103,6 +111,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
     float totalTime = 0.0f;
     float sunAngle = 0.6f;
     bool nWasDown = false;
+    bool trexFrozen = false;
 
     while (true)
     {
@@ -113,7 +122,18 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
         float dt = timer.dt();
         totalTime += dt;
 
-        camera.update(win, dt);
+        bench.handleInput(win, camera, core);
+        if (bench.recording)
+        {
+            if (bench.flying) bench.driveCamera(camera);
+            camera.firstFrame = true;     
+        }
+        else
+        {
+            camera.update(win, dt);
+        }
+        bench.recordFrame(dt, camera, core);
+        bench.updateTitle(dt, win, core, camera);
 
         if (win.keys['L'])
         {
@@ -128,6 +148,11 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
             sceneLighting().normalMapping = (sceneLighting().normalMapping > 0.5f) ? 0.0f : 1.0f;
         }
         nWasDown = nDown;
+
+		if (bench.pressed(win, 'T'))
+		{
+			trexFrozen = !trexFrozen;
+		}
 
         Matrix view = camera.getView();
         Matrix vp = projection.mul(view);
@@ -146,7 +171,8 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
         {
             if (win.keys['K']) trex.takeDamage(1000.0f);   // temp test for the death animation until shooting is added
 
-            trex.update(dt, camera.position);
+            Vec3 trexTarget = (bench.recording || trexFrozen) ? Vec3(1000.0f, 0.0f, 1000.0f) : camera.position;
+            trex.update(dt, trexTarget);
             Matrix trexWorld = trex.getWorld();
             trexModel.draw(&core, &psos, &shaders, &textures, &trex.instance, trexWorld, vp);
         }
