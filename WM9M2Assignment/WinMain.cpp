@@ -135,6 +135,13 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
         bench.recordFrame(dt, camera, core);
         bench.updateTitle(dt, win, core, camera);
 
+        if (!bench.flying) {
+            AABB playerBox(
+				Vec3(camera.position.x - 0.3f, camera.position.y - 1.7f, camera.position.z - 0.3f),
+				Vec3(camera.position.x + 0.3f, camera.position.y +0.1f, camera.position.z + 0.3f));
+			camera.position += resolveCollisions(playerBox, level.colliders);
+        }
+
         if (win.keys['L'])
         {
             sunAngle += dt * 0.8f;   // about 0.8 radians per second
