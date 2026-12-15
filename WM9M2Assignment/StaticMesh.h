@@ -4,6 +4,7 @@
 #include "Texture.h"
 #include "Lighting.h"
 #include "MaterialTable.h"
+#include "Collision.h"
 #include <string>
 #include <vector>
 
@@ -14,6 +15,8 @@ public:
     std::vector<std::string> textureFilenames;
     std::vector<int> materialTables;
     float maxHeight = 0.0f;
+	std::vector<AABB> meshBounds;
+    AABB trunkBounds;
 
     void load(Core* core, const std::string& filename, TextureManager* textures)
     {
@@ -24,13 +27,21 @@ public:
         {
             Mesh* mesh = new Mesh();
             std::vector<STATIC_VERTEX> vertices;
+            AABB bounds;
             for (int j = 0; j < gemmeshes[i].verticesStatic.size(); j++)
             {
                 STATIC_VERTEX v;
                 memcpy(&v, &gemmeshes[i].verticesStatic[j], sizeof(STATIC_VERTEX));
                 if (v.pos.y > maxHeight) maxHeight = v.pos.y;
+                bounds.expand(v.pos);
+                if (i == 0 && v.pos.y < 150.0f) trunkBounds.expand(v.pos);
                 vertices.push_back(v);
             }
+            meshBounds.push_back(bounds);
+
+            if (!trunkBounds.valid() && !meshBounds.empty()) trunkBounds = meshBounds[0];
+            trunkBounds.minP.y = 0.0f;
+            trunkBounds.maxP.y = maxHeight;
 
 			std::string albedoFile = gemmeshes[i].material.find("albedo").getValue();
 			std::string normalFile = gemmeshes[i].material.find("nh").getValue();

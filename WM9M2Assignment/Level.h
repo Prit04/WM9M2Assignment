@@ -21,7 +21,8 @@ class Level
 public:
     std::map<std::string, StaticMesh*> models;          
     std::vector<LevelObject> objects;                  
-    std::map<std::string, InstanceGroup> instanceGroups; 
+    std::map<std::string, InstanceGroup> instanceGroups;
+    std::vector<AABB> colliders;
 
     Vec3 playerStart = Vec3(0.0f, 1.7f, 0.0f);
     float playerYaw = 0.0f;
@@ -146,7 +147,9 @@ public:
                 InstanceGroup& group = instanceGroups[model];
                 group.model = mesh;
                 if (sway > 0.0f) group.sway = sway;
-                group.worlds.push_back(makeWorld(x, y, z, rotRadians, scale));
+				Matrix world = makeWorld(x, y, z, rotRadians, scale);
+                group.worlds.push_back(world);
+				colliders.push_back(mesh->trunkBounds.transformed(world));
                 continue;
             }
 
@@ -155,6 +158,10 @@ public:
             object.model = model;
             object.world = makeWorld(x, y, z, rotRadians, scale);
             objects.push_back(object);
+			for (int i = 0; i < mesh->meshBounds.size(); i++)
+			{
+				colliders.push_back(mesh->meshBounds[i].transformed(object.world));
+			}
         }
 
         for (auto& g : instanceGroups)
