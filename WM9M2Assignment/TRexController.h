@@ -1,6 +1,7 @@
 #pragma once
 #include "Math.h"
 #include "Animation.h"
+#include "Collision.h"
 #include <string>
 
 enum class TRexState { Idle, Roar, Run, Attack, Death };
@@ -68,6 +69,12 @@ public:
         return Matrix::Translation(position)
             .mul(Matrix::RotationY(yaw))
             .mul(Matrix::Scale(Vec3(scale, scale, scale)));
+    }
+
+    AABB getBox() const
+    {
+        return AABB(Vec3(position.x - 1.5f, position.y, position.z - 1.5f),
+            Vec3(position.x + 1.5f, position.y + 5.0f, position.z + 1.5f));
     }
 
     void update(float dt, const Vec3& playerPosition)

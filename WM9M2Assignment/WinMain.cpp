@@ -112,6 +112,9 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
     float sunAngle = 0.6f;
     bool nWasDown = false;
     bool trexFrozen = false;
+    Cube debugCube;
+    debugCube.init(&core);
+    bool showBoxes = false;
 
     while (true)
     {
@@ -161,6 +164,11 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
 			trexFrozen = !trexFrozen;
 		}
 
+        if (bench.pressed(win, 'B'))
+        {
+            showBoxes = !showBoxes;
+        }
+
         Matrix view = camera.getView();
         Matrix vp = projection.mul(view);
 
@@ -174,12 +182,30 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
 
         level.draw(&core, &psos, &shaders, &textures, vp, totalTime);
 
+        // debug: draw every collider as a box
+        if (showBoxes)
+        {
+            for (int i = 0; i < level.colliders.size(); i++)
+            {
+                Matrix w = Matrix::Translation(level.colliders[i].centre())
+                    .mul(Matrix::Scale(level.colliders[i].halfSize() * 1.02f));
+                setMatrices(shaders, STATIC_SHADER, w, vp);
+                debugCube.draw(&core, &psos, &shaders, STATIC_SHADER, STATIC_PSO);
+            }
+        }
+
         if (haveTrex)
         {
             if (win.keys['K']) trex.takeDamage(1000.0f);   // temp test for the death animation until shooting is added
 
             Vec3 trexTarget = (bench.recording || trexFrozen) ? Vec3(1000.0f, 0.0f, 1000.0f) : camera.position;
             trex.update(dt, trexTarget);
+			trex.position += resolveCollisions(trex.getBox(), level.colliders); // simple collision for the trex
+
+			AABB playerBox(
+				Vec3(camera.position.x - 0.3f, camera.position.y - 1.7f, camera.position.z - 0.3f),
+				Vec3(camera.position.x + 0.3f, camera.position.y + 0.1f, camera.position.z + 0.3f));
+			camera.position += resolveCollision(playerBox, trex.getBox()); // simple collision for the player with the trex
             Matrix trexWorld = trex.getWorld();
             trexModel.draw(&core, &psos, &shaders, &textures, &trex.instance, trexWorld, vp);
         }
