@@ -45,3 +45,6 @@ Release/
 *.exe
 *.out
 *.app
+
+#Benchmark outputs
+*.csv
