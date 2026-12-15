@@ -1,3 +1,9 @@
+cbuffer skyBuffer
+{
+    float3 sunDirection;
+    float time;
+};
+
 struct PS_INPUT
 {
     float4 Pos : SV_POSITION;
@@ -21,5 +27,10 @@ float4 PS(PS_INPUT input) : SV_Target0
     {
         sky = lerp(horizon, groundHaze, saturate(-dir.y * 4.0));
     }
+    float3 toSun = normalize(-sunDirection);
+    float s = saturate(dot(dir, toSun));
+    sky += float3(1.0, 0.9, 0.7) * pow(s, 400.0) * 8.0;
+    sky += float3(1.0, 0.8, 0.6) * pow(s, 8.0) * 0.25;
+    
     return float4(sky, 1.0);
 }

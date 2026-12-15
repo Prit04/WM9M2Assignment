@@ -228,6 +228,8 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
         // skydome
         Matrix skyWorld = Matrix::Translation(camera.position).mul(Matrix::Scale(Vec3(500.0f, 500.0f, 500.0f)));   // centred on the camera so its never reachable
         setMatrices(shaders, SKY_SHADER, skyWorld, vp);
+        shaders.updateConstantPS(SKY_SHADER, "skyBuffer", "sunDirection", &sceneLighting().sunDirection);
+        shaders.updateConstantPS(SKY_SHADER, "skyBuffer", "time", &totalTime);
         skyDome.draw(&core, &psos, &shaders, SKY_SHADER, SKY_PSO);
 
         core.finishFrame();
