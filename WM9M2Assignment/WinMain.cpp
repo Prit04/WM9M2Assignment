@@ -91,7 +91,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
     int groundMaterial = createMaterialTable(&core, &textures, "Models/Textures/mossybark02_ALB.png", "Models/Textures/mossybark02_NH.png");
 
     Plane ground;
-    ground.init(&core);
+    ground.init(&core, 150.0f, 25.0f);
 
     Level level;
     if (!level.load(&core, "Levels/level1.txt", &textures))
@@ -189,7 +189,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
 
         core.beginRenderPass();   
 
-        Matrix groundWorld = Matrix::Scale(Vec3(4.0f, 1.0f, 4.0f));
+        Matrix groundWorld = Matrix::Identity();
         setMatrices(shaders, TEXTURED_SHADER, groundWorld, vp);
         shaders.updateTexturePS(&core, TEXTURED_SHADER, "tex", groundMaterial);
         sceneLighting().apply(&shaders, TEXTURED_SHADER);

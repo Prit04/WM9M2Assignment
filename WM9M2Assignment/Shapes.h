@@ -23,11 +23,11 @@ class Plane
 {
 public:
     Mesh mesh;
-    void init(Core* core)
+    void init(Core* core, float halfSize = 15.0f, float uvRepeat = 1.0f)
     {
         std::vector<STATIC_VERTEX> vertices;
         std::vector<unsigned int> indices;
-        buildPlane(vertices, indices);
+        buildPlane(vertices, indices, halfSize, uvRepeat);
         mesh.init(core, vertices, indices);
     }
     void draw(Core* core, PSOManager* psos, ShaderManager* shaders,
