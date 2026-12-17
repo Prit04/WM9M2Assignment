@@ -24,6 +24,9 @@ public:
     float runSpeed = 7.0f;
     float turnSpeed = 2.5f;
     float agroTimer = 0.0f;
+    bool hitPlayer = false;
+    float attackTime = 1.0f;
+    float attackDamage = 25.0f;
 
     void init(Animation* animation, Vec3 startPosition, float startYaw, float startScale)
     {
@@ -86,6 +89,7 @@ public:
     void update(float dt, const Vec3& playerPosition)
     {
 		if (agroTimer > 0.0f) agroTimer -= dt;
+		hitPlayer = false;
         Vec3 toPlayer = playerPosition - position;
         toPlayer.y = 0.0f;
         float distance = toPlayer.Length();
@@ -132,7 +136,13 @@ public:
         }
         else
         {
+            float tBefore = (instance.currentAnimation == "attack") ? instance.t : -1.0f;
             instance.update(animationName(), dt);
+            if (state == TRexState::Attack && tBefore >= 0.0f && tBefore < attackTime && instance.t >= attackTime && distance <
+                attackRange + 1.5f)
+            {
+				hitPlayer = true;
+            }
         }
     }
 

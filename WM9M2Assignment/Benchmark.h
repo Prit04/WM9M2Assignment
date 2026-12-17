@@ -55,6 +55,7 @@ public:
     float titleTimer = 0.0f;
     int titleFrames = 0;
     std::string message;
+    std::string status;
     float messageTimer = 0.0f;
     bool wasDown[256] = {};
 
@@ -262,9 +263,8 @@ public:
         }
         else
         {
-            sprintf_s(title, "Game | %.0f FPS | %.2f ms | vsync %s | draws %d | instances %d | pos (%.1f, %.1f) | %s",
-                fps, ms, core.syncInterval ? "ON" : "off", drawCalls, instanceCount,
-                camera.position.x, camera.position.z, viewName.c_str());
+            sprintf_s(title, "Game | %.0f FPS | %.2f ms | vsync %s | draws %d | instances %d | %s | %s",
+                fps, ms, core.syncInterval ? "ON" : "off", drawCalls, instanceCount, viewName.c_str(), status.c_str());
         }
         SetWindowTextA(win.hwnd, title);
     }

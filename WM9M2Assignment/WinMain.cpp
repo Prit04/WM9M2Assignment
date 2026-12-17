@@ -141,6 +141,8 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
     Cube debugCube;
     debugCube.init(&core);
     bool showBoxes = false;
+    float playerHealth = 100.0f;
+    bool playerDead = false;
 
     while (true)
     {
@@ -157,10 +159,10 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
             if (bench.flying) bench.driveCamera(camera);
             camera.firstFrame = true;     
         }
-        else
-        {
-            camera.update(win, dt);
-        }
+		else if (!playerDead)
+		{
+			camera.update(win, dt);
+		}
         bench.recordFrame(dt, camera, core);
         bench.updateTitle(dt, win, core, camera);
 
@@ -199,7 +201,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
         //weapon
         bool moving = win.keys['W'] || win.keys['A'] || win.keys['S'] || win.keys['D'];
         bool sprinting = moving && win.keys[VK_SHIFT];
-        bool shot = gun.update(dt, win, moving, sprinting, !bench.recording);
+        bool shot = gun.update(dt, win, moving, sprinting, !bench.recording && !playerDead);
 
         Matrix view = camera.getView();
         Matrix vp = projection.mul(view);
@@ -251,6 +253,17 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
 
             Vec3 trexTarget = (bench.recording || trexFrozen) ? Vec3(1000.0f, 0.0f, 1000.0f) : camera.position;
             trex.update(dt, trexTarget);
+
+            if (trex.hitPlayer && !playerDead)
+            {
+                playerHealth -= trex.attackDamage;
+                if (playerHealth <= 0.0f)
+                {
+                    playerHealth = 0.0f;
+                    playerDead = true;
+                }
+            }
+
 			trex.position += resolveCollisions(trex.getBox(), level.colliders); // simple collision for the trex
 
 			AABB playerBox(
@@ -279,6 +292,13 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
         core.getCommandList()->ClearDepthStencilView(core.dsvHandle, D3D12_CLEAR_FLAG_DEPTH, 1.0f, 0, 0, NULL);
         Matrix gunVP = gunProjection.mul(view);
         gun.draw(&core, &psos, &shaders, &textures, camera, gunVP);
+
+        char status[128];
+        if (playerDead) sprintf_s(status, "you got eaten by the T-Rex");
+        else if (haveTrex && trex.isDead()) sprintf_s(status, "you win, you killed the T-Rex");
+        else sprintf_s(status, "HP %.0f | Ammo %d/%d | T-Rex %.0f",
+            playerHealth, gun.ammo, gun.magazineSize, haveTrex ? trex.health : 0.0f);
+        bench.status = status;
 
         core.finishFrame();
     }
