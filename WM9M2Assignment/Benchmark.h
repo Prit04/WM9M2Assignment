@@ -30,7 +30,7 @@ public:
         { "2_grass_field", Vec3(0.0f, 1.7f, 0.0f),   0.0f,     -0.30f },
         { "3_trees",       Vec3(0.0f, 1.7f, -5.0f),  -0.93f,    0.10f },
         { "4_containers",  Vec3(0.0f, 1.7f, 2.0f),   1.37f,     0.00f },
-        { "5_map_edge",    Vec3(0.0f, 1.7f, -75.0f), 3.14159f,  0.35f },
+        { "5_map_edge",    Vec3(0.0f, 1.7f, -60.0f), 3.14159f,  0.10f },
     };
 
     std::vector<Vec3> path = {

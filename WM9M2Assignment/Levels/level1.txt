@@ -16,7 +16,7 @@ instanced   Models/acacia.gem         5.0     0.0    30.0   200        0.011
 instanced   Models/acacia.gem         25.0    0.0    32.0   300        0.01
 instanced   Models/acacia.gem         -45.0   0.0    -35.0  80         0.011
 instanced   Models/acacia.gem         45.0    0.0    -40.0  250        0.01
-instanced   Models/acacia.gem         -50.0   0.0    45.0   10         0.012
+instanced   Models/acacia.gem         -42.0   0.0    40.0   10         0.012
 instanced   Models/oak.gem            -15.0   0.0    -25.0  30         0.01    20
 instanced   Models/oak.gem            30.0    0.0    -20.0  170        0.01
 instanced   Models/pine1.gem          -40.0   0.0    30.0   0          0.01    15
@@ -30,3 +30,5 @@ scatter     Models/flower1.gem        0.0     0.0    55.0   1200   0.01    10
 ring        Models/pine1.gem          0.0     0.0     72.0   110   0.01   15
 ring        Models/pine2.gem          0.0     0.0     78.0   100   0.011  15
 ring        Models/Fir.gem            0.0     0.0     85.0   90    0.012  15
+# boundary  -                         centreX centreZ radius
+boundary    -                         0.0     0.0     66.0

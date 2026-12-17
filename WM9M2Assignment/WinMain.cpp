@@ -158,6 +158,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
 				Vec3(camera.position.x - 0.3f, camera.position.y - 1.7f, camera.position.z - 0.3f),
 				Vec3(camera.position.x + 0.3f, camera.position.y +0.1f, camera.position.z + 0.3f));
 			camera.position += resolveCollisions(playerBox, level.colliders);
+            camera.position = level.clampToBoundary(camera.position);
         }
 
         if (win.keys['L'])
@@ -221,6 +222,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
 				Vec3(camera.position.x - 0.3f, camera.position.y - 1.7f, camera.position.z - 0.3f),
 				Vec3(camera.position.x + 0.3f, camera.position.y + 0.1f, camera.position.z + 0.3f));
 			camera.position += resolveCollision(playerBox, trex.getBox()); // simple collision for the player with the trex
+            trex.position = level.clampToBoundary(trex.position, 2.0f);
             Matrix trexWorld = trex.getWorld();
             trexModel.draw(&core, &psos, &shaders, &textures, &trex.instance, trexWorld, vp);
         }
