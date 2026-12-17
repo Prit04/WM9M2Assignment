@@ -167,6 +167,7 @@
     <ClInclude Include="Texture.h" />
     <ClInclude Include="TRexController.h" />
     <ClInclude Include="Vertex.h" />
+    <ClInclude Include="Weapon.h" />
     <ClInclude Include="Window.h" />
   </ItemGroup>
   <ItemGroup>

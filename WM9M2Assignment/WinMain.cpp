@@ -19,6 +19,7 @@
 #include "AnimatedModel.h"
 #include "TRexController.h"
 #include "Animals.h"
+#include "Weapon.h"
 #include "Benchmark.h"
 
 #define SKY_SHADER "Sky"
@@ -111,6 +112,8 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
 
     Herd herd;
 	herd.load(&core, level, &textures);
+    Weapon gun;
+	gun.load(&core, &textures);
 
     Benchmark bench;
     bench.init();
@@ -118,8 +121,11 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
 	bench.countScene(level, haveTrex ? trexModel.meshes.size() : 0);
     bench.drawCalls += 1;
 	bench.drawCalls += herd.drawCalls();
+	bench.drawCalls += (int)gun.model.meshes.size();
 
     Matrix projection = Matrix::Perspective(60.0f, (float)WIDTH / (float)HEIGHT, 0.1f, 1000.0f);
+
+	Matrix gunProjection = Matrix::Perspective(60.0f, (float)WIDTH / (float)HEIGHT, 0.1f, 10.0f);
 
     GamesEngineeringBase::Timer timer;
 
@@ -190,6 +196,11 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
             showBoxes = !showBoxes;
         }
 
+        //weapon
+        bool moving = win.keys['W'] || win.keys['A'] || win.keys['S'] || win.keys['D'];
+        bool sprinting = moving && win.keys[VK_SHIFT];
+        bool shot = gun.update(dt, win, moving, sprinting, !bench.recording);
+
         Matrix view = camera.getView();
         Matrix vp = projection.mul(view);
 
@@ -244,6 +255,11 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
         shaders.updateConstantPS(SKY_SHADER, "skyBuffer", "sunDirection", &sceneLighting().sunDirection);
         shaders.updateConstantPS(SKY_SHADER, "skyBuffer", "time", &totalTime);
         skyDome.draw(&core, &psos, &shaders, SKY_SHADER, SKY_PSO);
+
+        // fps gun
+        core.getCommandList()->ClearDepthStencilView(core.dsvHandle, D3D12_CLEAR_FLAG_DEPTH, 1.0f, 0, 0, NULL);
+        Matrix gunVP = gunProjection.mul(view);
+        gun.draw(&core, &psos, &shaders, &textures, camera, gunVP);
 
         core.finishFrame();
     }
