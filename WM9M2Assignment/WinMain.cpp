@@ -91,7 +91,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
     int groundMaterial = createMaterialTable(&core, &textures, "Models/Textures/mossybark02_ALB.png", "Models/Textures/mossybark02_NH.png");
 
     Plane ground;
-    ground.init(&core, 150.0f, 25.0f);
+    ground.init(&core, 100.0f, 17.0f);
 
     Level level;
     if (!level.load(&core, "Levels/level1.txt", &textures))

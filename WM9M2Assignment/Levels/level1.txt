@@ -24,3 +24,9 @@ instanced   Models/pine2.gem          40.0    0.0    10.0   90         0.01    1
 
 # Grass + daisies: scatter  model  centreX centreZ radius count scale sway
 scatter     Models/flower1.gem        0.0     0.0    55.0   1200   0.01    10
+
+# Map edge:
+# ring      model                     centreX centreZ radius count scale  sway
+ring        Models/pine1.gem          0.0     0.0     72.0   110   0.01   15
+ring        Models/pine2.gem          0.0     0.0     78.0   100   0.011  15
+ring        Models/Fir.gem            0.0     0.0     85.0   90    0.012  15

@@ -106,6 +106,34 @@ public:
                     group.worlds.push_back(makeWorld(x, 0.0f, z, rot, s));
                 }
                 continue;
+                }
+
+            if (type == "ring")
+            {
+                float cx, cz, radius, scale, sway = 0.0f, tmp;
+                int count;
+                ss >> cx >> cz >> radius >> count >> scale;
+                if (ss.fail()) continue;
+                if (ss >> tmp) sway = tmp;
+
+                StaticMesh* mesh = getModel(core, model, textures);
+                if (!mesh) continue;
+                InstanceGroup& group = instanceGroups[model];
+                group.model = mesh;
+                if (sway > 0.0f) group.sway = sway;
+
+                unsigned int seed = 777u + lineNumber * 7919u;
+                auto rnd = [&seed]() { seed = seed * 1664525u + 1013904223u; return (seed >> 8) / 16777216.0f; };
+                for (int i = 0; i < count; i++)
+                {
+                    float angle = ((float)i + rnd() * 0.6f) / count * 2.0f * (float)M_PI;
+                    float r = radius + (rnd() - 0.5f) * 4.0f;
+                    Matrix world = makeWorld(cx + r * cosf(angle), 0.0f, cz + r * sinf(angle),
+                        rnd() * 2.0f * (float)M_PI, scale * (0.8f + 0.4f * rnd()));
+                    group.worlds.push_back(world);
+                    colliders.push_back(mesh->trunkBounds.transformed(world));
+                }
+                continue;
             }
 
             float x, y, z, rotY, scale = 1.0f, sway = 0.0f, tmp;
