@@ -78,3 +78,31 @@ inline Vec3 resolveCollisions(AABB box, const std::vector<AABB>& colliders)
     }
     return total;
 }
+
+inline bool rayIntersectsAABB(const Vec3& origin, const Vec3& dir, const AABB& box, float& tHit)
+{
+    float o[3] = { origin.x, origin.y, origin.z };
+    float d[3] = { dir.x, dir.y, dir.z };
+    float lo[3] = { box.minP.x, box.minP.y, box.minP.z };
+    float hi[3] = { box.maxP.x, box.maxP.y, box.maxP.z };
+    float tMin = 0.0f;
+    float tMax = 1e9f;
+    for (int i = 0; i < 3; i++)
+    {
+        if (fabsf(d[i]) < 1e-6f)
+        {
+            if (o[i] < lo[i] || o[i] > hi[i]) return false;
+        }
+        else
+        {
+            float t1 = (lo[i] - o[i]) / d[i];
+            float t2 = (hi[i] - o[i]) / d[i];
+            if (t1 > t2) { float tmp = t1; t1 = t2; t2 = tmp; }
+            if (t1 > tMin) tMin = t1;
+            if (t2 < tMax) tMax = t2;
+            if (tMin > tMax) return false;
+        }
+    }
+    tHit = tMin;
+    return true;
+}

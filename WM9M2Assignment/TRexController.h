@@ -18,11 +18,12 @@ public:
     TRexState state = TRexState::Idle;
     float health = 100.0f;
 
-    float sightRange = 40.0f;   
-    float attackRange = 7.0f;  
-    float loseRange = 50.0f;  
-    float runSpeed = 7.0f;      
-    float turnSpeed = 2.5f;     
+    float sightRange = 40.0f;
+    float attackRange = 7.0f;
+    float loseRange = 50.0f;
+    float runSpeed = 7.0f;
+    float turnSpeed = 2.5f;
+    float agroTimer = 0.0f;
 
     void init(Animation* animation, Vec3 startPosition, float startYaw, float startScale)
     {
@@ -53,10 +54,10 @@ public:
 
     void takeDamage(float amount)
     {
-        if (!isDead())
-        {
-            health -= amount;
-        }
+        if (isDead()) return;
+        health -= amount;
+        agroTimer = 10.0f;
+		if (state == TRexState::Idle) state = TRexState::Roar;
     }
 
     Vec3 forward() const
@@ -77,8 +78,14 @@ public:
             Vec3(position.x + 1.5f, position.y + 5.0f, position.z + 1.5f));
     }
 
+    AABB getHitBox(const AABB& modelBounds) const
+    {
+		return modelBounds.transformed(getWorld());
+    }
+
     void update(float dt, const Vec3& playerPosition)
     {
+		if (agroTimer > 0.0f) agroTimer -= dt;
         Vec3 toPlayer = playerPosition - position;
         toPlayer.y = 0.0f;
         float distance = toPlayer.Length();
@@ -100,7 +107,7 @@ public:
             break;
         case TRexState::Run:
             if (distance < attackRange) state = TRexState::Attack;
-            else if (distance > loseRange) state = TRexState::Idle;
+            else if (distance > loseRange && agroTimer <= 0.0f) state = TRexState::Idle;
             break;
         case TRexState::Attack:
             if (finished && distance >= attackRange) state = TRexState::Run;

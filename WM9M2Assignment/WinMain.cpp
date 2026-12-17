@@ -228,7 +228,26 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
 
         if (haveTrex)
         {
-            if (win.keys['K']) trex.takeDamage(1000.0f);   // temp test for the death animation until shooting is added
+            if (shot && !trex.isDead())
+            {
+                Vec3 origin = camera.position;
+                Vec3 dir = camera.forward();
+                float tTrex;
+                if (rayIntersectsAABB(origin, dir, trex.getHitBox(trexModel.bounds), tTrex))
+                {
+                    bool blocked = false;
+                    for (int i = 0; i < level.colliders.size(); i++)
+                    {
+                        float tWall;
+                        if (rayIntersectsAABB(origin, dir, level.colliders[i], tWall) && tWall < tTrex)
+                        {
+                            blocked = true;
+                            break;
+                        }
+                    }
+                    if (!blocked) trex.takeDamage(10.0f);
+                }
+            }
 
             Vec3 trexTarget = (bench.recording || trexFrozen) ? Vec3(1000.0f, 0.0f, 1000.0f) : camera.position;
             trex.update(dt, trexTarget);
