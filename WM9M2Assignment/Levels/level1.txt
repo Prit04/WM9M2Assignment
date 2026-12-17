@@ -8,6 +8,21 @@ static      Models/Containers.gem     12.0    0.0    10.0   0          0.01
 static      Models/Containers.gem     18.0    0.0    -4.0   90         0.01
 static      Models/stump.gem          -5.0    0.0    -10.0  60         0.01
 
+# Farm animals
+# animal    model                     x       y      z      rotY(deg)  scale   [wander radius m]
+animal      Models/Cow_brown.gem      -25.0   0.0    -40.0  30         0.01    10
+animal      Models/Cow_white.gem      -20.0   0.0    -45.0  200        0.01    10
+animal      Models/Cow_dark.gem       -30.0   0.0    -45.0  120        0.01    10
+animal      Models/Sheep_01.gem       20.0    0.0    45.0   0          0.01    8
+animal      Models/Sheep_02.gem       24.0    0.0    47.0   90         0.01    8
+animal      Models/Sheep_03.gem       18.0    0.0    50.0   180        0.01    8
+animal      Models/Pig.gem            -30.0   0.0    15.0   45         0.01    6
+animal      Models/Pig.gem            -27.0   0.0    12.0   270        0.01    6
+animal      Models/Hen_brown.gem      5.0     0.0    -8.0   0          0.01    4
+animal      Models/Hen_white.gem      7.0     0.0    -6.0   120        0.01    4
+animal      Models/Rooster_brown.gem  4.0     0.0    -5.0   240        0.01    4
+animal      Models/Horse_01.gem       35.0    0.0    -5.0   300        0.01    12
+
 # Trees
 instanced   Models/acacia.gem         -8.0    0.0    5.0    0          0.01    25
 instanced   Models/acacia.gem         -20.0   0.0    18.0   45         0.012
@@ -22,10 +37,11 @@ instanced   Models/oak.gem            30.0    0.0    -20.0  170        0.01
 instanced   Models/pine1.gem          -40.0   0.0    30.0   0          0.01    15
 instanced   Models/pine2.gem          40.0    0.0    10.0   90         0.01    15
 
-# Grass + daisies: scatter  model  centreX centreZ radius count scale sway
+# Grass + daisies
+scatter  model  centreX centreZ radius count scale sway
 scatter     Models/flower1.gem        0.0     0.0    55.0   1200   0.01    10
 
-# Map edge:
+# Map edge
 # ring      model                     centreX centreZ radius count scale  sway
 ring        Models/pine1.gem          0.0     0.0     72.0   110   0.01   15
 ring        Models/pine2.gem          0.0     0.0     78.0   100   0.011  15

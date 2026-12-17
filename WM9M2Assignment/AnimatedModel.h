@@ -7,6 +7,7 @@
 #include "Texture.h"
 #include "Lighting.h"
 #include "MaterialTable.h"
+#include "collision.h"
 #include <cstring>
 #include <string>
 #include <vector>
@@ -21,6 +22,7 @@ public:
     std::vector<std::string> textureFilenames;
 	std::vector<int> materialTables;
     Animation animation;
+    AABB bounds;
 
     bool load(Core* core, const std::string& filename, TextureManager* textures)
     {
@@ -42,6 +44,7 @@ public:
             {
                 ANIMATED_VERTEX v;
                 memcpy(&v, &gemmeshes[i].verticesAnimated[j], sizeof(ANIMATED_VERTEX));
+                bounds.expand(v.pos);
                 vertices.push_back(v);
             }
             std::string albedoFile = gemmeshes[i].material.find("albedo").getValue();

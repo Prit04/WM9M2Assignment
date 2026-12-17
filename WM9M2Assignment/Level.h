@@ -16,6 +16,15 @@ struct LevelObject
 	Matrix world;
 };
 
+struct AnimalSpawn
+{
+	std::string model;
+	Vec3 position;
+	float yaw;
+	float scale;
+	float wander;
+};
+
 class Level
 {
 public:
@@ -23,6 +32,7 @@ public:
 	std::vector<LevelObject> objects;
 	std::map<std::string, InstanceGroup> instanceGroups;
 	std::vector<AABB> colliders;
+	std::vector<AnimalSpawn> animalSpawns;
 	bool hasBoundary = false;
 	float boundaryX = 0.0f;
 	float boundaryZ = 0.0f;
@@ -185,6 +195,18 @@ public:
 				trexStart = Vec3(x, y, z);
 				trexYaw = rotRadians;
 				trexScale = scale;
+				continue;
+			}
+
+			if (type == "animal")
+			{
+				AnimalSpawn spawn;
+				spawn.model = model;
+				spawn.position = Vec3(x, y, z);
+				spawn.yaw = rotRadians;
+				spawn.scale = scale;
+				spawn.wander = (sway > 0.0f) ? sway : 8.0f;
+				animalSpawns.push_back(spawn);
 				continue;
 			}
 

@@ -18,6 +18,7 @@
 #include "Level.h"
 #include "AnimatedModel.h"
 #include "TRexController.h"
+#include "Animals.h"
 #include "Benchmark.h"
 
 #define SKY_SHADER "Sky"
@@ -108,11 +109,15 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
         trex.init(&trexModel.animation, level.trexStart, level.trexYaw, level.trexScale);
     }
 
+    Herd herd;
+	herd.load(&core, level, &textures);
+
     Benchmark bench;
     bench.init();
     bench.loadSeconds = loadTimer.dt();
 	bench.countScene(level, haveTrex ? trexModel.meshes.size() : 0);
     bench.drawCalls += 1;
+	bench.drawCalls += herd.drawCalls();
 
     Matrix projection = Matrix::Perspective(60.0f, (float)WIDTH / (float)HEIGHT, 0.1f, 1000.0f);
 
@@ -226,6 +231,12 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
             Matrix trexWorld = trex.getWorld();
             trexModel.draw(&core, &psos, &shaders, &textures, &trex.instance, trexWorld, vp);
         }
+
+        // Farm animals
+        bool animalsFrozen = bench.recording || trexFrozen;
+        Vec3 threat = (haveTrex && !trex.isDead()) ? trex.position : Vec3(10000.0f, 0.0f, 10000.0f);
+        herd.update(dt, threat, animalsFrozen, level, bench.flying ? NULL : &camera.position);
+        herd.draw(&core, &psos, &shaders, &textures, vp);
 
         // skydome
         Matrix skyWorld = Matrix::Translation(camera.position).mul(Matrix::Scale(Vec3(500.0f, 500.0f, 500.0f)));   // centred on the camera so its never reachable
