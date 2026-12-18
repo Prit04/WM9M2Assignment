@@ -158,6 +158,7 @@
     <ClInclude Include="MaterialTable.h" />
     <ClInclude Include="Math.h" />
     <ClInclude Include="Mesh.h" />
+    <ClInclude Include="Particles.h" />
     <ClInclude Include="PSOManager.h" />
     <ClInclude Include="Shader.h" />
     <ClInclude Include="ShapeGeometry.h" />
@@ -637,6 +638,16 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="SkyPS.hlsl">
+      <FileType>Document</FileType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="ParticleVS.hlsl">
+      <FileType>Document</FileType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="ParticlePS.hlsl">
       <FileType>Document</FileType>
     </None>
   </ItemGroup>

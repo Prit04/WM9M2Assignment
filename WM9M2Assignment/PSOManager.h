@@ -9,7 +9,7 @@ public:
     std::unordered_map<std::string, ID3D12PipelineState*> psos;
 
     void createPSO(Core* core, std::string name, ID3DBlob* vs, ID3DBlob* ps,
-                   D3D12_INPUT_LAYOUT_DESC layout)
+                   D3D12_INPUT_LAYOUT_DESC layout, bool additive = false)
     {
         if (psos.find(name) != psos.end())
         {
@@ -41,6 +41,7 @@ public:
         depthStencilDesc.DepthWriteMask = D3D12_DEPTH_WRITE_MASK_ALL;
         depthStencilDesc.DepthFunc = D3D12_COMPARISON_FUNC_LESS;
         depthStencilDesc.StencilEnable = FALSE;
+        if (additive) depthStencilDesc.DepthWriteMask = D3D12_DEPTH_WRITE_MASK_ZERO;
         desc.DepthStencilState = depthStencilDesc;
 
         D3D12_BLEND_DESC blendDesc = {};
@@ -56,6 +57,13 @@ public:
         for (int i = 0; i < D3D12_SIMULTANEOUS_RENDER_TARGET_COUNT; i++)
         {
             blendDesc.RenderTarget[i] = defaultRenderTargetBlend;
+        }
+        if (additive)
+        {
+            blendDesc.RenderTarget[0].BlendEnable = TRUE;
+            blendDesc.RenderTarget[0].SrcBlend = D3D12_BLEND_ONE;
+            blendDesc.RenderTarget[0].DestBlend = D3D12_BLEND_ONE;
+            blendDesc.RenderTarget[0].BlendOp = D3D12_BLEND_OP_ADD;
         }
         desc.BlendState = blendDesc;
 

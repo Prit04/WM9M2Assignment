@@ -18,6 +18,12 @@ public:
     std::string action;
     float actionTime = 0.0f;
     Vec3 offset = Vec3(0.022f, 0.028f, 0.080f);
+    Vec3 muzzlePoint = Vec3(-3.8f, -7.0f, 45.0f);
+
+    Vec3 getMuzzle(const Camera& camera) const
+    {
+        return getWorld(camera).mulPoint(muzzlePoint);
+    }
 
     bool load(Core* core, TextureManager* textures)
     {

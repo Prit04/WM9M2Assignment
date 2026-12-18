@@ -20,6 +20,7 @@
 #include "TRexController.h"
 #include "Animals.h"
 #include "Weapon.h"
+#include "Particles.h"
 #include "Benchmark.h"
 
 #define SKY_SHADER "Sky"
@@ -86,6 +87,17 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
     psos.createPSO(&core, SKY_PSO, skyShader->vs, skyShader->ps,
         VertexLayoutCache::getStaticLayout());
 
+    if (!shaders.load(&core, PARTICLE_SHADER, "ParticleVS.hlsl", "ParticlePS.hlsl"))
+    {
+        return 1;
+    }
+    Shader* particleShader = shaders.find(PARTICLE_SHADER);
+    psos.createPSO(&core, PARTICLE_PSO, particleShader->vs, particleShader->ps,
+        ParticleSystem::getLayout(), true);
+
+    ParticleSystem particles;
+    particles.init(&core);
+
     Sphere skyDome;
     skyDome.init(&core, 32, 64, 1.0f);
 
@@ -122,6 +134,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
     bench.drawCalls += 1;
 	bench.drawCalls += herd.drawCalls();
 	bench.drawCalls += (int)gun.model.meshes.size();
+    bench.drawCalls += 1;
 
     Matrix projection = Matrix::Perspective(60.0f, (float)WIDTH / (float)HEIGHT, 0.1f, 1000.0f);
 
@@ -228,29 +241,44 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
             }
         }
 
-        if (haveTrex)
+        // shooting
+        if (shot)
         {
-            if (shot && !trex.isDead())
+            Vec3 origin = camera.position;
+            Vec3 dir = camera.forward();
+            float bestT = 1e9f;
+            int hit = 0;
+
+            for (int i = 0; i < level.colliders.size(); i++)
             {
-                Vec3 origin = camera.position;
-                Vec3 dir = camera.forward();
-                float tTrex;
-                if (rayIntersectsAABB(origin, dir, trex.getHitBox(trexModel.bounds), tTrex))
-                {
-                    bool blocked = false;
-                    for (int i = 0; i < level.colliders.size(); i++)
-                    {
-                        float tWall;
-                        if (rayIntersectsAABB(origin, dir, level.colliders[i], tWall) && tWall < tTrex)
-                        {
-                            blocked = true;
-                            break;
-                        }
-                    }
-                    if (!blocked) trex.takeDamage(10.0f);
-                }
+                float t;
+                if (rayIntersectsAABB(origin, dir, level.colliders[i], t) && t < bestT) { bestT = t; hit = 1; }
+            }
+            if (dir.y < -0.0001f)
+            {
+                float t = -origin.y / dir.y;
+                if (t < bestT) { bestT = t; hit = 1; }
+            }
+            if (haveTrex && !trex.isDead())
+            {
+                float t;
+                if (rayIntersectsAABB(origin, dir, trex.getHitBox(trexModel.bounds), t) && t < bestT) { bestT = t; hit = 2; }
             }
 
+            if (hit == 2) trex.takeDamage(10.0f);
+            if (hit != 0)
+            {
+                Vec3 hitPoint = origin + dir * bestT;
+                Vec3 back = dir * -1.0f;
+                if (hit == 2) particles.impact(hitPoint, back, 1.0f, 0.25f, 0.1f);
+                else          particles.impact(hitPoint, back, 1.0f, 0.8f, 0.4f);
+            }
+            particles.muzzleFlash(gun.getMuzzle(camera), dir);
+        }
+        particles.update(dt);
+
+        if (haveTrex)
+        {
             Vec3 trexTarget = (bench.recording || trexFrozen) ? Vec3(1000.0f, 0.0f, 1000.0f) : camera.position;
             trex.update(dt, trexTarget);
 
@@ -287,6 +315,11 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
         shaders.updateConstantPS(SKY_SHADER, "skyBuffer", "sunDirection", &sceneLighting().sunDirection);
         shaders.updateConstantPS(SKY_SHADER, "skyBuffer", "time", &totalTime);
         skyDome.draw(&core, &psos, &shaders, SKY_SHADER, SKY_PSO);
+        // particles
+
+        Vec3 camRight = camera.right();
+        Vec3 camUp = camera.forward().Cross(camRight);
+        particles.draw(&core, &psos, &shaders, vp, camRight, camUp);
 
         // fps gun
         core.getCommandList()->ClearDepthStencilView(core.dsvHandle, D3D12_CLEAR_FLAG_DEPTH, 1.0f, 0, 0, NULL);

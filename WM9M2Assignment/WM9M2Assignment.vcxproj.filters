@@ -101,6 +101,9 @@
     <ClInclude Include="Weapon.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="Particles.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="NormalPS.hlsl" />
@@ -255,6 +258,8 @@
     <None Include="LitPS.hlsl" />
     <None Include="SkyVS.hlsl" />
     <None Include="SkyPS.hlsl" />
+    <None Include="ParticleVS.hlsl" />
+    <None Include="ParticlePS.hlsl" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="Assets\Carbine\Carbine\Textures\AC5_Albedo_alb.png">
