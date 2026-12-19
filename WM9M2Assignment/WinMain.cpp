@@ -22,6 +22,7 @@
 #include "Weapon.h"
 #include "Particles.h"
 #include "HUD.h"
+#include "Font.h"
 #include "Benchmark.h"
 
 #define SKY_SHADER "Sky"
@@ -364,10 +365,12 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
         hud.rect(cx - 1, cy + 5, 2, 9, cr, cg, cb, 0.9f);// bottom
 
         // players health bar
-        float hp = playerHealth / 100.0f;
+		float hp = playerHealth / 100.0f;
+		drawText(hud, "HEALTH", 30, H - 80, 3.0f, 1.0f, 1.0f, 1.0f, 0.9f);
         hud.bar(30, H - 50, 260, 18, hp, 1.0f - hp, hp, 0.1f);
 
         // the players ammo
+        drawText(hud, "AMMO", W - 30 - textWidth("AMMO", 3), H - 80, 3.0f, 1.0f, 1.0f, 1.0f, 0.9f);
         for (int i = 0; i < gun.magazineSize; i++)
         {
             float x = W - 30 - (gun.magazineSize - i) * 8.0f;

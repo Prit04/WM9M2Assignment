@@ -16,7 +16,7 @@ struct HudRect
 class HUD
 {
 public:
-    static const int MAX_RECTS = 256;
+    static const int MAX_RECTS = 4096;
     std::vector<HudRect> rects;
     ID3D12Resource* buffers[2] = { NULL, NULL };
     HudRect* mapped[2] = { NULL, NULL };
