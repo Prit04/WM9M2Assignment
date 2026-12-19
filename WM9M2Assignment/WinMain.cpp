@@ -203,10 +203,8 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
             camera.position = level.clampToBoundary(camera.position);
         }
 
-        if (win.keys['L'])
-        {
-            sunAngle += dt * 0.8f;   // about 0.8 radians per second
-        }
+        float sunSpeed = win.keys['L'] ? 0.8f : 0.035f;
+        sunAngle += dt * sunSpeed;
         sceneLighting().sunDirection = Vec3(cosf(sunAngle) * 0.6f, -0.75f, sinf(sunAngle) * 0.6f);
 
         // n key toggle normal mapping
