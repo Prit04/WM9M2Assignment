@@ -67,6 +67,18 @@ public:
 		if (state == TRexState::Idle) state = TRexState::Roar;
     }
 
+
+    void respawn(const Vec3& pos, float newHealth, float newSpeed)
+    {
+        instance.init(instance.animation);
+        position = pos;
+        health = newHealth;
+        maxHealth = newHealth;
+        runSpeed = newSpeed;
+        state = TRexState::Roar;
+        agroTimer = 1000.0f;
+    }
+
     Vec3 forward() const
     {
         return Vec3(-sinf(yaw), 0.0f, -cosf(yaw));
@@ -141,7 +153,9 @@ public:
         else
         {
             float tBefore = (instance.currentAnimation == "attack") ? instance.t : -1.0f;
-            instance.update(animationName(), dt);
+            float animDt = dt;
+			if (state == TRexState::Run) animDt = dt * (runSpeed / 7.0f);   // speed up run animation if trex is faster than 7 m/s
+            instance.update(animationName(), animDt);
             if (state == TRexState::Attack && tBefore >= 0.0f && tBefore < attackTime && instance.t >= attackTime && distance <
                 attackRange + 1.5f)
             {
@@ -172,16 +186,5 @@ private:
         if (diff > maxTurn) diff = maxTurn;
         if (diff < -maxTurn) diff = -maxTurn;
         yaw += diff;
-    }
-
-    void respawn(const Vec3& pos, float newHealth, float newSpeed)
-    {
-        instance.init(instance.animation);
-        position = pos;
-        health = newHealth;
-        maxHealth = newHealth;
-        runSpeed = newSpeed;
-        state = TRexState::Roar;
-        agroTimer = 1000.0f;
     }
 };

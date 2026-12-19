@@ -178,6 +178,11 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
 
     GameState gameState = GameState::Menu;
 
+    int wave = 1;
+    int score = 0;
+    float waveBreakTimer = 0.0f;
+    unsigned int spawnSeed = 2024u;
+
     // fresh start to game
     auto startNewGame = [&]()
         {
@@ -190,6 +195,22 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
             camera.firstFrame = true;
             gun.ammo = gun.magazineSize;
             if (haveTrex) trex.init(&trexModel.animation, level.trexStart, level.trexYaw, level.trexScale);
+            wave = 1;
+            score = 0;
+            gameState = GameState::Playing;
+        };
+
+    auto spawnNextWave = [&]()
+        {
+            wave++;
+            spawnSeed = spawnSeed * 1664525u + 1013904223u;
+            float jitter = ((spawnSeed >> 8) / 16777216.0f - 0.5f) * 1.5f;
+            float playerAngle = atan2f(camera.position.z, camera.position.x);
+            float angle = playerAngle + (float)M_PI + jitter;
+            Vec3 spawn(58.0f * cosf(angle), 0.0f, 58.0f * sinf(angle));
+            float health = 100.0f * powf(1.6f, (float)(wave - 1));
+            float speed = (std::min)(7.0f + 0.6f * (wave - 1), 11.0f);
+            if (haveTrex) trex.respawn(spawn, health, speed);
             gameState = GameState::Playing;
         };
 
@@ -307,6 +328,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
             if (hit == 2) {
                 trex.takeDamage(10.0f);
                 hitMarker = 0.15f;
+				score += 10;
             }
 
             if (hit != 0)
@@ -358,11 +380,27 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
         {
             startNewGame();
         }
-        else if (gameState == GameState::Playing && playerDead)
+        else if (gameState == GameState::Playing)
         {
-            gameState = GameState::GameOver;
-            if (haveTrex) trex.agroTimer = 0.0f;
+            if (playerDead) 
+            {
+				gameState = GameState::GameOver;
+                if (haveTrex) trex.agroTimer = 0.0f;
+            }
+			else if (haveTrex && trex.isDead())
+			{
+				score += 100 * wave;
+				playerHealth = (std::min)(100.f, playerHealth + 25.0f);
+				gun.ammo = gun.magazineSize;
+                waveBreakTimer = 6.0f;
+				gameState = GameState::WaveBreak;
+			}
         }
+		else if (gameState == GameState::WaveBreak)
+		{
+			waveBreakTimer -= dt;
+			if (waveBreakTimer <= 0.0f) spawnNextWave();
+		}
 
         // skydome
         Matrix skyWorld = Matrix::Translation(camera.position).mul(Matrix::Scale(Vec3(500.0f, 500.0f, 500.0f)));   // centred on the camera so its never reachable
@@ -435,8 +473,23 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
                 // t rex health appears once agroed
                 if (haveTrex && !trex.isDead() && (trex.state != TRexState::Idle || trex.health < trex.maxHealth))
                 {
-                    hud.bar(W * 0.5f - 200, 25, 400, 14, trex.health / trex.maxHealth, 0.85f, 0.1f, 0.1f);
+                    hud.bar(W * 0.5f - 200, 30, 400, 14, trex.health / trex.maxHealth, 0.85f, 0.1f, 0.1f);
                 }
+
+                //wave
+                sprintf_s(text, "WAVE %d", wave);
+                drawText(hud, text, 30, 25, 4, 1, 1, 1, 0.95f);
+                sprintf_s(text, "SCORE %d", score);
+                drawText(hud, text, W - 30 - textWidth(text, 4), 25, 4, 1.0f, 0.85f, 0.3f, 0.95f);
+            }
+
+            // between waves
+            if (gameState == GameState::WaveBreak)
+            {
+                sprintf_s(text, "WAVE %d CLEARED!", wave);
+                drawTextCentred(hud, text, W * 0.5f, H * 0.3f, 8, 1.0f, 0.85f, 0.3f, 1.0f);
+                sprintf_s(text, "NEXT WAVE IN %d", (int)ceilf(waveBreakTimer));   // ceil: 5.2 s shows as 6
+                drawTextCentred(hud, text, W * 0.5f, H * 0.3f + 80, 5, 1, 1, 1, 0.9f);
             }
 
             // red flash when damaged
@@ -455,6 +508,10 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
             {
                 hud.rect(0, 0, W, H, 0.35f, 0.0f, 0.0f, 0.55f);
                 drawTextCentred(hud, "YOU WERE EATEN", W * 0.5f, H * 0.3f, 12, 1.0f, 0.3f, 0.2f, 1.0f);
+                sprintf_s(text, "WAVES SURVIVED: %d", wave - 1);
+                drawTextCentred(hud, text, W * 0.5f, H * 0.45f, 6, 1, 1, 1, 0.95f);
+                sprintf_s(text, "SCORE: %d", score);
+                drawTextCentred(hud, text, W * 0.5f, H * 0.45f + 70, 6, 1.0f, 0.85f, 0.3f, 0.95f);
                 float pulse = 0.7f + 0.3f * sinf(totalTime * 4.0f);
                 drawTextCentred(hud, "PRESS ENTER TO PLAY AGAIN", W * 0.5f, H * 0.6f, 5, 1, 1, 1, pulse);
             }
@@ -463,10 +520,8 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
         hud.draw(&core, &psos, &shaders, W, H);
 
         char status[128];
-        if (playerDead) sprintf_s(status, "you got eaten by the T-Rex");
-        else if (haveTrex && trex.isDead()) sprintf_s(status, "you win, you killed the T-Rex");
-        else sprintf_s(status, "HP %.0f | Ammo %d/%d | T-Rex %.0f",
-            playerHealth, gun.ammo, gun.magazineSize, haveTrex ? trex.health : 0.0f);
+        sprintf_s(status, "HP %.0f | Ammo %d/%d | T-Rex %.0f",
+                  playerHealth, gun.ammo, gun.magazineSize, haveTrex ? trex.health : 0.0f);
         bench.status = status;
 
         core.finishFrame();
