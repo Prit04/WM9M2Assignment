@@ -17,6 +17,7 @@ public:
 
     TRexState state = TRexState::Idle;
     float health = 100.0f;
+	float maxHealth = 100.0f;
 
     float sightRange = 40.0f;
     float attackRange = 7.0f;
@@ -36,6 +37,9 @@ public:
         scale = startScale;
         state = TRexState::Idle;
         health = 100.0f;
+		maxHealth = 100.0f;
+		runSpeed = 7.0f;
+		agroTimer = 0.0f;
     }
 
     std::string animationName() const
@@ -168,5 +172,16 @@ private:
         if (diff > maxTurn) diff = maxTurn;
         if (diff < -maxTurn) diff = -maxTurn;
         yaw += diff;
+    }
+
+    void respawn(const Vec3& pos, float newHealth, float newSpeed)
+    {
+        instance.init(instance.animation);
+        position = pos;
+        health = newHealth;
+        maxHealth = newHealth;
+        runSpeed = newSpeed;
+        state = TRexState::Roar;
+        agroTimer = 1000.0f;
     }
 };

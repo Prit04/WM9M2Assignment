@@ -379,9 +379,9 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
         }
 
         // t rex health appears once agroed
-        if (haveTrex && !trex.isDead() && (trex.state != TRexState::Idle || trex.health < 100.0f))
+        if (haveTrex && !trex.isDead() && (trex.state != TRexState::Idle || trex.health < trex.maxHealth))
         {
-            hud.bar(W * 0.5f - 200, 25, 400, 14, trex.health / 100.0f, 0.85f, 0.1f, 0.1f);
+            hud.bar(W * 0.5f - 200, 25, 400, 14, trex.health / trex.maxHealth, 0.85f, 0.1f, 0.1f);
         }
 
         // red flash when damaged
