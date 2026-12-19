@@ -21,6 +21,7 @@
 #include "Animals.h"
 #include "Weapon.h"
 #include "Particles.h"
+#include "HUD.h"
 #include "Benchmark.h"
 
 #define SKY_SHADER "Sky"
@@ -30,8 +31,8 @@ extern "C" {
     _declspec(dllexport) DWORD NvOptimusEnablement = 0x00000001; 
 }
 
-#define WIDTH 1024
-#define HEIGHT 1024
+#define WIDTH 1600
+#define HEIGHT 1100
 
 static void setMatrices(ShaderManager& shaders, const std::string& shaderName, Matrix& world, Matrix& vp)
 {
@@ -43,6 +44,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
 {
     GamesEngineeringBase::Timer loadTimer;
 
+    SetProcessDPIAware();
     Window win;
     win.create(WIDTH, HEIGHT, "Game");
 
@@ -95,6 +97,17 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
     psos.createPSO(&core, PARTICLE_PSO, particleShader->vs, particleShader->ps,
         ParticleSystem::getLayout(), true);
 
+    if (!shaders.load(&core, HUD_SHADER, "HudVS.hlsl", "HudPS.hlsl"))
+    {
+        return 1;
+    }
+    Shader* hudShader = shaders.find(HUD_SHADER);
+    psos.createPSO(&core, HUD_PSO, hudShader->vs, hudShader->ps,
+        HUD::getLayout(), false, true);
+
+    HUD hud;
+    hud.init(&core);
+
     ParticleSystem particles;
     particles.init(&core);
 
@@ -134,11 +147,12 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
     bench.drawCalls += 1;
 	bench.drawCalls += herd.drawCalls();
 	bench.drawCalls += (int)gun.model.meshes.size();
-    bench.drawCalls += 1;
+    bench.drawCalls += 1;//partcilers
+    bench.drawCalls += 1;//hud
 
     Matrix projection = Matrix::Perspective(60.0f, (float)WIDTH / (float)HEIGHT, 0.1f, 1000.0f);
 
-	Matrix gunProjection = Matrix::Perspective(60.0f, (float)WIDTH / (float)HEIGHT, 0.1f, 10.0f);
+    float gunFov = 33.1f;
 
     GamesEngineeringBase::Timer timer;
 
@@ -155,6 +169,8 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
     debugCube.init(&core);
     bool showBoxes = false;
     float playerHealth = 100.0f;
+    float damageFlash = 0.0f;
+    float hitMarker = 0.0f;
     bool playerDead = false;
 
     while (true)
@@ -265,7 +281,11 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
                 if (rayIntersectsAABB(origin, dir, trex.getHitBox(trexModel.bounds), t) && t < bestT) { bestT = t; hit = 2; }
             }
 
-            if (hit == 2) trex.takeDamage(10.0f);
+            if (hit == 2) {
+                trex.takeDamage(10.0f);
+                hitMarker = 0.15f;
+            }
+
             if (hit != 0)
             {
                 Vec3 hitPoint = origin + dir * bestT;
@@ -273,7 +293,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
                 if (hit == 2) particles.impact(hitPoint, back, 1.0f, 0.25f, 0.1f);
                 else          particles.impact(hitPoint, back, 1.0f, 0.8f, 0.4f);
             }
-            particles.muzzleFlash(gun.getMuzzle(camera), dir);
+            particles.muzzleFlash(gun.getMuzzle(camera, gunFov, 60.0f), dir);
         }
         particles.update(dt);
 
@@ -285,6 +305,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
             if (trex.hitPlayer && !playerDead)
             {
                 playerHealth -= trex.attackDamage;
+                damageFlash = 0.6f;
                 if (playerHealth <= 0.0f)
                 {
                     playerHealth = 0.0f;
@@ -323,8 +344,61 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
 
         // fps gun
         core.getCommandList()->ClearDepthStencilView(core.dsvHandle, D3D12_CLEAR_FLAG_DEPTH, 1.0f, 0, 0, NULL);
+        Matrix gunProjection = Matrix::Perspective(gunFov, (float)WIDTH / (float)HEIGHT, 0.01f, 10.0f);
         Matrix gunVP = gunProjection.mul(view);
         gun.draw(&core, &psos, &shaders, &textures, camera, gunVP);
+
+        // hud
+        damageFlash -= dt;
+        hitMarker -= dt;
+        float W = (float)WIDTH;
+        float H = (float)HEIGHT;
+        hud.begin();
+
+        // crosshair
+        float cr = 1.0f, cg = 1.0f, cb = 1.0f;
+        if (hitMarker > 0.0f) { cg = 0.2f; cb = 0.2f; }
+        float cx = W * 0.5f, cy = H * 0.5f;
+        hud.rect(cx - 14, cy - 1, 9, 2, cr, cg, cb, 0.9f);// left
+        hud.rect(cx - 14, cy - 1, 9, 2, cr, cg, cb, 0.9f);// left
+        hud.rect(cx + 5, cy - 1, 9, 2, cr, cg, cb, 0.9f); // right
+        hud.rect(cx - 1, cy - 14, 2, 9, cr, cg, cb, 0.9f);// top
+        hud.rect(cx - 1, cy + 5, 2, 9, cr, cg, cb, 0.9f);// bottom
+
+        // players health bar
+        float hp = playerHealth / 100.0f;
+        hud.bar(30, H - 50, 260, 18, hp, 1.0f - hp, hp, 0.1f);
+
+        // the players ammo
+        for (int i = 0; i < gun.magazineSize; i++)
+        {
+            float x = W - 30 - (gun.magazineSize - i) * 8.0f;
+            bool full = i < gun.ammo;
+            hud.rect(x, H - 50, 6, 18, full ? 1.0f : 0.3f, full ? 0.85f : 0.3f, full ? 0.3f : 0.3f, full ? 0.95f : 0.5f);
+        }
+
+        // t rex health appears once agroed
+        if (haveTrex && !trex.isDead() && (trex.state != TRexState::Idle || trex.health < 100.0f))
+        {
+            hud.bar(W * 0.5f - 200, 25, 400, 14, trex.health / 100.0f, 0.85f, 0.1f, 0.1f);
+        }
+
+        // red flash when damaged
+        if (damageFlash > 0.0f)
+        {
+            float a = damageFlash / 0.6f * 0.6f;
+            float t = 40.0f;   // thickness
+            hud.rect(0, 0, W, t, 0.8f, 0.0f, 0.0f, a);
+            hud.rect(0, H - t, W, t, 0.8f, 0.0f, 0.0f, a);
+            hud.rect(0, t, t, H - 2 * t, 0.8f, 0.0f, 0.0f, a);
+            hud.rect(W - t, t, t, H - 2 * t, 0.8f, 0.0f, 0.0f, a);
+        }
+
+        // win / lose tint over the whole screen
+        if (playerDead) hud.rect(0, 0, W, H, 0.5f, 0.0f, 0.0f, 0.45f);
+        else if (haveTrex && trex.isDead()) hud.rect(0, 0, W, H, 1.0f, 0.85f, 0.3f, 0.15f);
+
+        hud.draw(&core, &psos, &shaders, W, H);
 
         char status[128];
         if (playerDead) sprintf_s(status, "you got eaten by the T-Rex");

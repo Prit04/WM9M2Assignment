@@ -17,12 +17,22 @@ public:
     float fireInterval = 0.15f;
     std::string action;
     float actionTime = 0.0f;
-    Vec3 offset = Vec3(0.022f, 0.028f, 0.080f);
+    Vec3 offset = Vec3(0.017f, 0.033f, 0.080f);
     Vec3 muzzlePoint = Vec3(-3.8f, -7.0f, 45.0f);
 
-    Vec3 getMuzzle(const Camera& camera) const
+    Vec3 getMuzzle(const Camera& camera, float gunFovDegrees, float worldFovDegrees) const
     {
-        return getWorld(camera).mulPoint(muzzlePoint);
+        Vec3 p = getWorld(camera).mulPoint(muzzlePoint);
+        Vec3 d = p - camera.position;
+        Vec3 f = camera.forward();
+        Vec3 r = camera.right();
+        Vec3 u = f.Cross(r);
+        float k = tanf(worldFovDegrees * 0.5f * (float)M_PI / 180.0f) /
+            tanf(gunFovDegrees * 0.5f * (float)M_PI / 180.0f);
+        float along = d.x * f.x + d.y * f.y + d.z * f.z;
+        float side = d.x * r.x + d.y * r.y + d.z * r.z;
+        float up = d.x * u.x + d.y * u.y + d.z * u.z;
+        return camera.position + f * along + r * (side * k) + u * (up * k);
     }
 
     bool load(Core* core, TextureManager* textures)

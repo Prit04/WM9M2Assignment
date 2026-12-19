@@ -152,6 +152,7 @@
     <ClInclude Include="Core.h" />
     <ClInclude Include="GamesEngineeringBase.h" />
     <ClInclude Include="GEMLoader.h" />
+    <ClInclude Include="HUD.h" />
     <ClInclude Include="Instancing.h" />
     <ClInclude Include="Level.h" />
     <ClInclude Include="Lighting.h" />
@@ -648,6 +649,16 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="ParticlePS.hlsl">
+      <FileType>Document</FileType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="HudVS.hlsl">
+      <FileType>Document</FileType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="HudPS.hlsl">
       <FileType>Document</FileType>
     </None>
   </ItemGroup>

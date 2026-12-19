@@ -62,8 +62,13 @@ void Window::create(int window_width, int window_height, const std::string& wind
     width = window_width;
     height = window_height;
     DWORD style = WS_OVERLAPPEDWINDOW | WS_VISIBLE;
+    RECT rect = { 0, 0, width, height };
+    AdjustWindowRect(&rect, style, FALSE);
+    int fullWidth = rect.right - rect.left;
+    int fullHeight = rect.bottom - rect.top;
+
     hwnd = CreateWindowEx(WS_EX_APPWINDOW, wname.c_str(), wname.c_str(), style,
-        window_x, window_y, width, height, NULL, NULL, hinstance, this);
+        window_x, window_y, fullWidth, fullHeight, NULL, NULL, hinstance, this);
 }
 
 void Window::processMessages()
