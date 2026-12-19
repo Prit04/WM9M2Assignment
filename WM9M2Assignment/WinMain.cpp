@@ -41,6 +41,8 @@ static void setMatrices(ShaderManager& shaders, const std::string& shaderName, M
     shaders.updateConstantVS(shaderName, "staticMeshBuffer", "VP", &vp);
 }
 
+enum class GameState { Menu, Playing, WaveBreak, GameOver };
+
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine, int nCmdShow)
 {
     GamesEngineeringBase::Timer loadTimer;
@@ -174,12 +176,30 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
     float hitMarker = 0.0f;
     bool playerDead = false;
 
+    GameState gameState = GameState::Menu;
+
+    // fresh start to game
+    auto startNewGame = [&]()
+        {
+            playerHealth = 100.0f;
+            playerDead = false;
+            damageFlash = 0.0f;
+            camera.position = level.playerStart;
+            camera.yaw = level.playerYaw;
+            camera.pitch = 0.0f;
+            camera.firstFrame = true;
+            gun.ammo = gun.magazineSize;
+            if (haveTrex) trex.init(&trexModel.animation, level.trexStart, level.trexYaw, level.trexScale);
+            gameState = GameState::Playing;
+        };
+
     while (true)
     {
         core.beginFrame();
         win.processMessages();
         if (win.keys[VK_ESCAPE]) break;
 
+        bool inGame = (gameState == GameState::Playing || gameState == GameState::WaveBreak);
         float dt = timer.dt();
         totalTime += dt;
 
@@ -189,10 +209,14 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
             if (bench.flying) bench.driveCamera(camera);
             camera.firstFrame = true;     
         }
-		else if (!playerDead)
-		{
-			camera.update(win, dt);
-		}
+        else if (inGame && !playerDead)
+        {
+            camera.update(win, dt);
+        }
+        else if (gameState == GameState::Menu)
+        {
+            camera.yaw += dt * 0.08f;//title scren
+        }
         bench.recordFrame(dt, camera, core);
         bench.updateTitle(dt, win, core, camera);
 
@@ -229,7 +253,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
         //weapon
         bool moving = win.keys['W'] || win.keys['A'] || win.keys['S'] || win.keys['D'];
         bool sprinting = moving && win.keys[VK_SHIFT];
-        bool shot = gun.update(dt, win, moving, sprinting, !bench.recording && !playerDead);
+        bool shot = gun.update(dt, win, moving, sprinting, !bench.recording && !playerDead && inGame);
 
         Matrix view = camera.getView();
         Matrix vp = projection.mul(view);
@@ -298,7 +322,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
 
         if (haveTrex)
         {
-            Vec3 trexTarget = (bench.recording || trexFrozen) ? Vec3(1000.0f, 0.0f, 1000.0f) : camera.position;
+            Vec3 trexTarget = (bench.recording || trexFrozen || !inGame) ? Vec3(1000.0f, 0.0f, 1000.0f) : camera.position;
             trex.update(dt, trexTarget);
 
             if (trex.hitPlayer && !playerDead)
@@ -329,6 +353,17 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
         herd.update(dt, threat, animalsFrozen, level, bench.flying ? NULL : &camera.position);
         herd.draw(&core, &psos, &shaders, &textures, vp);
 
+        // game state machine
+        if ((gameState == GameState::Menu || gameState == GameState::GameOver) && bench.pressed(win, VK_RETURN))
+        {
+            startNewGame();
+        }
+        else if (gameState == GameState::Playing && playerDead)
+        {
+            gameState = GameState::GameOver;
+            if (haveTrex) trex.agroTimer = 0.0f;
+        }
+
         // skydome
         Matrix skyWorld = Matrix::Translation(camera.position).mul(Matrix::Scale(Vec3(500.0f, 500.0f, 500.0f)));   // centred on the camera so its never reachable
         setMatrices(shaders, SKY_SHADER, skyWorld, vp);
@@ -342,10 +377,13 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
         particles.draw(&core, &psos, &shaders, vp, camRight, camUp);
 
         // fps gun
-        core.getCommandList()->ClearDepthStencilView(core.dsvHandle, D3D12_CLEAR_FLAG_DEPTH, 1.0f, 0, 0, NULL);
-        Matrix gunProjection = Matrix::Perspective(gunFov, (float)WIDTH / (float)HEIGHT, 0.01f, 10.0f);
-        Matrix gunVP = gunProjection.mul(view);
-        gun.draw(&core, &psos, &shaders, &textures, camera, gunVP);
+        if (inGame)
+        {
+            core.getCommandList()->ClearDepthStencilView(core.dsvHandle, D3D12_CLEAR_FLAG_DEPTH, 1.0f, 0, 0, NULL);
+            Matrix gunProjection = Matrix::Perspective(gunFov, (float)WIDTH / (float)HEIGHT, 0.01f, 10.0f);
+            Matrix gunVP = gunProjection.mul(view);
+            gun.draw(&core, &psos, &shaders, &textures, camera, gunVP);
+        }
 
         // hud
         damageFlash -= dt;
@@ -353,51 +391,74 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine,
         float W = (float)WIDTH;
         float H = (float)HEIGHT;
         hud.begin();
+        char text[128];
 
-        // crosshair
-        float cr = 1.0f, cg = 1.0f, cb = 1.0f;
-        if (hitMarker > 0.0f) { cg = 0.2f; cb = 0.2f; }
-        float cx = W * 0.5f, cy = H * 0.5f;
-        hud.rect(cx - 14, cy - 1, 9, 2, cr, cg, cb, 0.9f);// left
-        hud.rect(cx - 14, cy - 1, 9, 2, cr, cg, cb, 0.9f);// left
-        hud.rect(cx + 5, cy - 1, 9, 2, cr, cg, cb, 0.9f); // right
-        hud.rect(cx - 1, cy - 14, 2, 9, cr, cg, cb, 0.9f);// top
-        hud.rect(cx - 1, cy + 5, 2, 9, cr, cg, cb, 0.9f);// bottom
-
-        // players health bar
-		float hp = playerHealth / 100.0f;
-		drawText(hud, "HEALTH", 30, H - 80, 3.0f, 1.0f, 1.0f, 1.0f, 0.9f);
-        hud.bar(30, H - 50, 260, 18, hp, 1.0f - hp, hp, 0.1f);
-
-        // the players ammo
-        drawText(hud, "AMMO", W - 30 - textWidth("AMMO", 3), H - 80, 3.0f, 1.0f, 1.0f, 1.0f, 0.9f);
-        for (int i = 0; i < gun.magazineSize; i++)
+        if (gameState == GameState::Menu)
         {
-            float x = W - 30 - (gun.magazineSize - i) * 8.0f;
-            bool full = i < gun.ammo;
-            hud.rect(x, H - 50, 6, 18, full ? 1.0f : 0.3f, full ? 0.85f : 0.3f, full ? 0.3f : 0.3f, full ? 0.95f : 0.5f);
+            // title screen
+            hud.rect(0, 0, W, H, 0.0f, 0.0f, 0.0f, 0.55f);
+            drawTextCentred(hud, "CALL OF DINO", W * 0.5f, H * 0.14f, 14, 1.0f, 0.85f, 0.3f, 1.0f);
+            drawTextCentred(hud, "TYRANNOSAURUS TEX", W * 0.5f, H * 0.14f + 125, 8, 1.0f, 0.6f, 0.2f, 1.0f);
+            drawTextCentred(hud, "SURVIVE AS MANY WAVES AS YOU CAN", W * 0.5f, H * 0.14f + 215, 4, 1, 1, 1, 0.9f);
+            float pulse = 0.7f + 0.3f * sinf(totalTime * 4.0f);   // gently flashing
+            drawTextCentred(hud, "PRESS ENTER TO START", W * 0.5f, H * 0.5f, 7, 1, 1, 1, pulse);
+            drawTextCentred(hud, "WASD MOVE - MOUSE AIM - SHIFT SPRINT", W * 0.5f, H * 0.72f, 4, 0.85f, 0.85f, 0.85f, 0.9f);
+            drawTextCentred(hud, "LEFT CLICK SHOOT - R RELOAD - ESC QUIT", W * 0.5f, H * 0.72f + 45, 4, 0.85f, 0.85f, 0.85f, 0.9f);
         }
-
-        // t rex health appears once agroed
-        if (haveTrex && !trex.isDead() && (trex.state != TRexState::Idle || trex.health < trex.maxHealth))
+        else
         {
-            hud.bar(W * 0.5f - 200, 25, 400, 14, trex.health / trex.maxHealth, 0.85f, 0.1f, 0.1f);
-        }
+            if (inGame)
+            {
+                // crosshair
+                float cr = 1.0f, cg = 1.0f, cb = 1.0f;
+                if (hitMarker > 0.0f) { cg = 0.2f; cb = 0.2f; }
+                float cx = W * 0.5f, cy = H * 0.5f;
+                hud.rect(cx - 14, cy - 1, 9, 2, cr, cg, cb, 0.9f); // left
+                hud.rect(cx + 5, cy - 1, 9, 2, cr, cg, cb, 0.9f);  // right
+                hud.rect(cx - 1, cy - 14, 2, 9, cr, cg, cb, 0.9f); // top
+                hud.rect(cx - 1, cy + 5, 2, 9, cr, cg, cb, 0.9f);  // bottom
 
-        // red flash when damaged
-        if (damageFlash > 0.0f)
-        {
-            float a = damageFlash / 0.6f * 0.6f;
-            float t = 40.0f;   // thickness
-            hud.rect(0, 0, W, t, 0.8f, 0.0f, 0.0f, a);
-            hud.rect(0, H - t, W, t, 0.8f, 0.0f, 0.0f, a);
-            hud.rect(0, t, t, H - 2 * t, 0.8f, 0.0f, 0.0f, a);
-            hud.rect(W - t, t, t, H - 2 * t, 0.8f, 0.0f, 0.0f, a);
-        }
+                // players health bar
+                float hp = playerHealth / 100.0f;
+                drawText(hud, "HEALTH", 30, H - 80, 3.0f, 1.0f, 1.0f, 1.0f, 0.9f);
+                hud.bar(30, H - 50, 260, 18, hp, 1.0f - hp, hp, 0.1f);
 
-        // win / lose tint over the whole screen
-        if (playerDead) hud.rect(0, 0, W, H, 0.5f, 0.0f, 0.0f, 0.45f);
-        else if (haveTrex && trex.isDead()) hud.rect(0, 0, W, H, 1.0f, 0.85f, 0.3f, 0.15f);
+                // the players ammo
+                drawText(hud, "AMMO", W - 30 - textWidth("AMMO", 3), H - 80, 3.0f, 1.0f, 1.0f, 1.0f, 0.9f);
+                for (int i = 0; i < gun.magazineSize; i++)
+                {
+                    float x = W - 30 - (gun.magazineSize - i) * 8.0f;
+                    bool full = i < gun.ammo;
+                    hud.rect(x, H - 50, 6, 18, full ? 1.0f : 0.3f, full ? 0.85f : 0.3f, 0.3f, full ? 0.95f : 0.5f);
+                }
+
+                // t rex health appears once agroed
+                if (haveTrex && !trex.isDead() && (trex.state != TRexState::Idle || trex.health < trex.maxHealth))
+                {
+                    hud.bar(W * 0.5f - 200, 25, 400, 14, trex.health / trex.maxHealth, 0.85f, 0.1f, 0.1f);
+                }
+            }
+
+            // red flash when damaged
+            if (damageFlash > 0.0f)
+            {
+                float a = damageFlash / 0.6f * 0.6f;
+                float t = 40.0f;   // thickness
+                hud.rect(0, 0, W, t, 0.8f, 0.0f, 0.0f, a);
+                hud.rect(0, H - t, W, t, 0.8f, 0.0f, 0.0f, a);
+                hud.rect(0, t, t, H - 2 * t, 0.8f, 0.0f, 0.0f, a);
+                hud.rect(W - t, t, t, H - 2 * t, 0.8f, 0.0f, 0.0f, a);
+            }
+
+            // game over screen
+            if (gameState == GameState::GameOver)
+            {
+                hud.rect(0, 0, W, H, 0.35f, 0.0f, 0.0f, 0.55f);
+                drawTextCentred(hud, "YOU WERE EATEN", W * 0.5f, H * 0.3f, 12, 1.0f, 0.3f, 0.2f, 1.0f);
+                float pulse = 0.7f + 0.3f * sinf(totalTime * 4.0f);
+                drawTextCentred(hud, "PRESS ENTER TO PLAY AGAIN", W * 0.5f, H * 0.6f, 5, 1, 1, 1, pulse);
+            }
+        }
 
         hud.draw(&core, &psos, &shaders, W, H);
 
