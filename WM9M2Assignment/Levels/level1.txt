@@ -1,15 +1,23 @@
-# Game - level 1
-# type      model                     x       y      z      rotY(deg)  scale   [sway, cm at top]
+# ============================================================================
+# Call of Dino - level 1 (loaded by Level.h)
+# One command per line; lines starting with # are ignored.
+# Positions in metres, angles in degrees, scale converts model units (cm) to metres.
+# sway = how far the top of a model bends in the wind (model units). For instanced
+# models it applies to every copy of that model (one value per instance group).
+# ============================================================================
+
+# type      model                     x       y      z      rotY(deg)  scale
 player      -                         0.0     1.7    -20.0  0          1
 trex        Models/TRex.gem           0.0     0.0    25.0   0          0.01
 
-# Container yard
+# Container yard + stump (single objects, one box collider per sub-mesh)
+# type      model                     x       y      z      rotY(deg)  scale
 static      Models/Containers.gem     12.0    0.0    10.0   0          0.01
 static      Models/Containers.gem     18.0    0.0    -4.0   90         0.01
 static      Models/stump.gem          -5.0    0.0    -10.0  60         0.01
 
-# Farm animals
-# animal    model                     x       y      z      rotY(deg)  scale   [wander radius m]
+# Farm animals (graze / walk / flee within their wander radius)
+# type      model                     x       y      z      rotY(deg)  scale   wanderRadius(m)
 animal      Models/Cow_brown.gem      -25.0   0.0    -40.0  30         0.01    10
 animal      Models/Cow_white.gem      -20.0   0.0    -45.0  200        0.01    10
 animal      Models/Cow_dark.gem       -30.0   0.0    -45.0  120        0.01    10
@@ -23,7 +31,8 @@ animal      Models/Hen_white.gem      7.0     0.0    -6.0   120        0.01    4
 animal      Models/Rooster_brown.gem  4.0     0.0    -5.0   240        0.01    4
 animal      Models/Horse_01.gem       35.0    0.0    -5.0   300        0.01    12
 
-# Trees
+# Trees (instanced, trunk box collider each)
+# type      model                     x       y      z      rotY(deg)  scale   [sway]
 instanced   Models/acacia.gem         -8.0    0.0    5.0    0          0.01    25
 instanced   Models/acacia.gem         -20.0   0.0    18.0   45         0.012
 instanced   Models/acacia.gem         -30.0   0.0    -6.0   120        0.009
@@ -37,14 +46,16 @@ instanced   Models/oak.gem            30.0    0.0    -20.0  170        0.01
 instanced   Models/pine1.gem          -40.0   0.0    30.0   0          0.01    15
 instanced   Models/pine2.gem          40.0    0.0    10.0   90         0.01    15
 
-# Grass + daisies
-scatter  model  centreX centreZ radius count scale sway
-scatter     Models/flower1.gem        0.0     0.0    55.0   1200   0.01    10
+# Grass + daisies (random copies in a disc, no collision)
+# type      model                     centreX centreZ radius count  scale   sway
+scatter     Models/flower1.gem        0.0     0.0     55.0   1200   0.01    10
 
-# Map edge
-# ring      model                     centreX centreZ radius count scale  sway
-ring        Models/pine1.gem          0.0     0.0     72.0   110   0.01   15
-ring        Models/pine2.gem          0.0     0.0     78.0   100   0.011  15
-ring        Models/Fir.gem            0.0     0.0     85.0   90    0.012  15
-# boundary  -                         centreX centreZ radius
+# Map edge: three rings of trees forming the treeline
+# type      model                     centreX centreZ radius count  scale   sway
+ring        Models/pine1.gem          0.0     0.0     72.0   110    0.01    15
+ring        Models/pine2.gem          0.0     0.0     78.0   100    0.011   15
+ring        Models/Fir.gem            0.0     0.0     85.0   90     0.012   15
+
+# Play area: the player and T-Rex are kept inside this circle (inside the treeline)
+# type      -                         centreX centreZ radius
 boundary    -                         0.0     0.0     66.0

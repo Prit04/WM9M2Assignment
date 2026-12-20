@@ -1,3 +1,15 @@
+// ============================================================================
+// Benchmark.h - performance measurement for the report's evaluation section
+//   Title bar : FPS, ms per frame, vsync, draw calls, instances, game status
+//   1-5       : jump to fixed test viewpoints (identical view every run)
+//   F5        : record 10 seconds standing still at the current view
+//   F6        : record a 30 second fly-through along a fixed path
+//   V         : toggle vsync (must be OFF when measuring)
+// Output (in the project folder):
+//   benchmark_summary.csv : one line per recording (averages, best/worst, 1% lows)
+//   flythrough_N.csv      : every frame of a fly-through (time, ms, position)
+// Frame time is measured on the CPU (time between frames), not with GPU timestamps.
+// ============================================================================
 #pragma once
 #include <Windows.h>
 #include <algorithm>
@@ -25,65 +37,73 @@ struct Viewpoint
 class Benchmark
 {
 public:
+    // Fixed camera positions for "how does performance change through the level"
     Viewpoint views[5] = {
-        { "1_spawn",       Vec3(0.0f, 1.7f, -20.0f), 0.0f,     -0.05f },
-        { "2_grass_field", Vec3(0.0f, 1.7f, 0.0f),   0.0f,     -0.30f },
-        { "3_trees",       Vec3(0.0f, 1.7f, -5.0f),  -0.93f,    0.10f },
-        { "4_containers",  Vec3(0.0f, 1.7f, 2.0f),   1.37f,     0.00f },
-        { "5_map_edge",    Vec3(0.0f, 1.7f, -60.0f), 3.14159f,  0.10f },
+        { "1_spawn",       Vec3(0.0f, 1.7f, -20.0f), 0.0f,     -0.05f },  // looking across the level
+        { "2_grass_field", Vec3(0.0f, 1.7f, 0.0f),   0.0f,     -0.30f },  // looking down into the grass
+        { "3_trees",       Vec3(0.0f, 1.7f, -5.0f),  -0.93f,    0.10f },  // towards the acacias
+        { "4_containers",  Vec3(0.0f, 1.7f, 2.0f),   1.37f,     0.00f },  // towards the container yard
+        { "5_map_edge",    Vec3(0.0f, 1.7f, -60.0f), 3.14159f,  0.10f },  // facing the treeline
     };
 
+    // Fly-through: a lap of the level in straight lines between these points
     std::vector<Vec3> path = {
         Vec3(0.0f, 1.7f, -20.0f), Vec3(0.0f, 1.7f, 0.0f),   Vec3(-20.0f, 1.7f, 10.0f),
         Vec3(-40.0f, 1.7f, 35.0f), Vec3(0.0f, 1.7f, 40.0f), Vec3(35.0f, 1.7f, 20.0f),
         Vec3(15.0f, 1.7f, -5.0f),  Vec3(0.0f, 1.7f, -20.0f) };
 
+    // Recording state
     bool recording = false;
-    bool flying = false;
+    bool flying = false;            // true during a fly-through
     float recordTime = 0.0f;
     float recordLength = 0.0f;
-    std::string viewName = "free";
+    std::string viewName = "free";  // last viewpoint jumped to
     std::string runLabel;
-    std::vector<float> frameMs;
+    std::vector<float> frameMs;     // every frame's time while recording
     std::vector<Vec3> framePositions;
     int runNumber = 1;
 
+    // Scene statistics (written into the CSV)
     int drawCalls = 0;
     int instanceCount = 0;
     float loadSeconds = 0.0f;
 
+    // Title bar
     float titleTimer = 0.0f;
     int titleFrames = 0;
-    std::string message;
-    std::string status;
+    std::string message;            // e.g. "SAVED run 3 ..." shown for a few seconds
+    std::string status;             // game info (wave, score, health, ammo), set by WinMain
     float messageTimer = 0.0f;
-    bool wasDown[256] = {};
+    bool wasDown[256] = {};         // previous key states, for single-press detection
 
     void init()
     {
+        // Carry on numbering from any earlier runs in the CSV
         std::ifstream f("benchmark_summary.csv");
         std::string line;
         int lines = 0;
         while (std::getline(f, line)) lines++;
-        runNumber = (lines > 0) ? lines : 1;
+        runNumber = (lines > 0) ? lines : 1;   // the first line is the header
     }
 
+    // Count draw calls and instances per frame from what the level loaded
     void countScene(Level& level, int trexMeshCount)
     {
-        drawCalls = 1 + trexMeshCount;
+        drawCalls = 1 + trexMeshCount;   // ground + T-Rex parts
         instanceCount = 0;
-        for (int i = 0; i < level.objects.size(); i++)
+        for (int i = 0; i < (int)level.objects.size(); i++)
         {
             drawCalls += (int)level.models[level.objects[i].model]->meshes.size();
         }
         for (auto& g : level.instanceGroups)
         {
-            if (!g.second.model) continue;
-            drawCalls += (int)g.second.model->meshes.size();
+            if (!g.second.model || g.second.worlds.empty()) continue;   // empty groups aren't drawn
+            drawCalls += (int)g.second.model->meshes.size();            // one instanced draw per mesh part
             instanceCount += (int)g.second.worlds.size();
         }
     }
 
+    // True only on the frame a key goes down (not while it's held)
     bool pressed(Window& win, int key)
     {
         bool down = win.keys[key];
@@ -127,6 +147,7 @@ public:
         }
         else
         {
+            // Use the viewpoint name only if the camera hasn't moved away from it
             runLabel = viewName;
             for (int i = 0; i < 5; i++)
             {
@@ -146,12 +167,13 @@ public:
         }
     }
 
+    // Fly-through: move the camera along the path, facing the direction of travel
     void driveCamera(Camera& camera)
     {
         int segments = (int)path.size() - 1;
-        float f = (recordTime / recordLength) * segments;
-        int s = (std::min)((int)f, segments - 1);
-        float u = f - (float)s;
+        float f = (recordTime / recordLength) * segments;   // how far along the whole path (in segments)
+        int s = (std::min)((int)f, segments - 1);            // current segment
+        float u = f - (float)s;                              // 0..1 along that segment
         Vec3 a = path[s];
         Vec3 b = path[s + 1];
         camera.position = Vec3(a.x + (b.x - a.x) * u, a.y + (b.y - a.y) * u, a.z + (b.z - a.z) * u);
@@ -171,6 +193,7 @@ public:
         }
     }
 
+    // Work out the statistics and append them to the CSV files
     void finish(Core& core)
     {
         recording = false;
@@ -188,6 +211,7 @@ public:
         }
         double avgMs = total / n;
 
+        // "1% low": the average FPS of the slowest 1% of frames (shows stutter that averages hide)
         std::vector<float> sorted = frameMs;
         std::sort(sorted.begin(), sorted.end(), std::greater<float>());
         int worstCount = (std::max)(1, n / 100);
@@ -195,6 +219,7 @@ public:
         for (int i = 0; i < worstCount; i++) worstTotal += sorted[i];
         double onePercentLowFps = 1000.0 / (worstTotal / worstCount);
 
+        // Summary: one line per run
         bool newFile = !std::ifstream("benchmark_summary.csv").good();
         FILE* f = fopen("benchmark_summary.csv", "a");
         if (f)
@@ -212,6 +237,7 @@ public:
             fclose(f);
         }
 
+        // Fly-through: every frame, for a graph of frame time along the path
         if (flying)
         {
             char name[64];
@@ -239,6 +265,7 @@ public:
         runNumber++;
     }
 
+    // Window title, updated twice a second (averaged over that half second)
     void updateTitle(float dt, Window& win, Core& core, Camera& camera)
     {
         titleTimer += dt;
@@ -263,7 +290,7 @@ public:
         }
         else
         {
-            sprintf_s(title, "Game | %.0f FPS | %.2f ms | vsync %s | draws %d | instances %d | %s | %s",
+            sprintf_s(title, "Call of Dino | %.0f FPS | %.2f ms | vsync %s | draws %d | instances %d | %s | %s",
                 fps, ms, core.syncInterval ? "ON" : "off", drawCalls, instanceCount, viewName.c_str(), status.c_str());
         }
         SetWindowTextA(win.hwnd, title);

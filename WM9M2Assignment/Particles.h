@@ -1,3 +1,10 @@
+// ============================================================================
+// Particles.h - CPU particle system (bullet impacts, blood, muzzle flash)
+// Each particle is simulated on the CPU (position, velocity, gravity, drag, lifetime).
+// Each frame the live particles are written into an upload buffer as instance data
+// and drawn in ONE instanced call: 6 vertices per particle, a camera-facing quad
+// built in ParticleVS.hlsl, a soft round glow from ParticlePS.hlsl, additive blending.
+// ============================================================================
 #pragma once
 #include "Core.h"
 #include "Shader.h"
@@ -7,39 +14,44 @@
 #include <vector>
 
 #define PARTICLE_SHADER "Particles"
-#define PARTICLE_PSO    "ParticlePSO"
+#define PARTICLE_PSO    "ParticlePSO"   // additive blend, depth test on but depth write off
 
+// What the GPU gets per particle (32 bytes). Must match getLayout() and ParticleVS.hlsl.
 struct ParticleInstance
 {
-    Vec3 position;
-    float size;
-    float colour[4];
+    Vec3 position;      // world-space centre
+    float size;         // full width of the quad in world units
+    float colour[4];    // rgb + fade
 };
 
+// Full simulation state, CPU only
 struct Particle
 {
     Vec3 position;
     Vec3 velocity;
-    float life;
-    float maxLife;
+    float life;         // seconds remaining
+    float maxLife;      // starting life (life / maxLife = 1 at birth, 0 at death)
     float startSize;
-    float endSize;
+    float endSize;      // shrinks from startSize to endSize over its life
     float r, g, b;
-    float gravity;
-    float drag;
+    float gravity;      // downward acceleration (9.8 for sparks and blood, 0 for flashes)
+    float drag;         // fraction of velocity lost per second (air resistance)
 };
 
 class ParticleSystem
 {
 public:
     static const int MAX_PARTICLES = 2048;
-    std::vector<Particle> particles;
+    std::vector<Particle> particles;   // live particles
 
+    // Two upload buffers used alternately: the CPU writes one
+    // while the GPU may still be reading last frame's
     ID3D12Resource* buffers[2] = { NULL, NULL };
     ParticleInstance* mapped[2] = { NULL, NULL };
     int current = 0;
-    unsigned int seed = 99u;
+    unsigned int seed = 99u;   // for rnd()
 
+    // Instance-only input layout: no vertex buffer, the quad corners come from SV_VertexID
     static const D3D12_INPUT_LAYOUT_DESC& getLayout()
     {
         static const D3D12_INPUT_ELEMENT_DESC elements[] = {
@@ -51,6 +63,7 @@ public:
         return desc;
     }
 
+    // Create and permanently map the two upload buffers
     void init(Core* core)
     {
         D3D12_HEAP_PROPERTIES heap = {};
@@ -76,12 +89,15 @@ public:
         }
     }
 
+    // Random float 0..1
     float rnd()
     {
         seed = seed * 1664525u + 1013904223u;
         return (seed >> 8) / 16777216.0f;
     }
 
+    // Uniform random unit vector on a sphere: pick z uniformly in -1..1 and an angle around it
+    // (picking random x, y, z and normalising would bunch directions towards the cube's corners)
     Vec3 randomDirection()
     {
         float z = rnd() * 2.0f - 1.0f;
@@ -90,10 +106,11 @@ public:
         return Vec3(r * cosf(a), r * sinf(a), z);
     }
 
+    // Spawn one particle (ignored if the pool is full)
     void emit(const Vec3& position, const Vec3& velocity, float life, float startSize, float endSize,
         float r, float g, float b, float gravity, float drag)
     {
-        if (particles.size() >= MAX_PARTICLES) return;
+        if ((int)particles.size() >= MAX_PARTICLES) return;
         Particle p;
         p.position = position;
         p.velocity = velocity;
@@ -107,19 +124,23 @@ public:
         particles.push_back(p);
     }
 
+    // Bullet hit: 16 sparks (or blood) bursting out of the surface, plus one short bright flash.
+    // Colour is chosen by the caller (e.g. red for the T-Rex, dust for the ground).
     void impact(const Vec3& point, const Vec3& normal, float r, float g, float b)
     {
-        Vec3 start = point + normal * 0.05f;
+        Vec3 start = point + normal * 0.05f;   // just off the surface so they don't start inside it
         for (int i = 0; i < 16; i++)
         {
             Vec3 d = randomDirection();
+            // Flip directions that point into the surface, giving a hemisphere around the normal
             if (d.x * normal.x + d.y * normal.y + d.z * normal.z < 0.0f) d = d * -1.0f;
             float speed = 2.0f + rnd() * 5.0f;
             emit(start, d * speed, 0.3f + rnd() * 0.4f, 0.12f, 0.02f, r, g, b, 9.8f, 1.5f);
         }
-        emit(start, Vec3(0.0f, 0.0f, 0.0f), 0.08f, 0.6f, 0.2f, r, g, b, 0.0f, 0.0f);
+        emit(start, Vec3(0.0f, 0.0f, 0.0f), 0.08f, 0.6f, 0.2f, r, g, b, 0.0f, 0.0f);   // flash
     }
 
+    // Gun fired: one large short-lived orange flash + 4 fast sparks along the barrel direction
     void muzzleFlash(const Vec3& point, const Vec3& dir)
     {
         emit(point, dir * 1.0f, 0.05f, 0.35f, 0.15f, 1.0f, 0.75f, 0.35f, 0.0f, 0.0f);
@@ -130,6 +151,7 @@ public:
         }
     }
 
+    // Simulate one step
     void update(float dt)
     {
         for (int i = 0; i < (int)particles.size(); )
@@ -138,12 +160,15 @@ public:
             p.life -= dt;
             if (p.life <= 0.0f)
             {
+                // Remove a dead particle in O(1): copy the last one over it and shrink.
+                // Order doesn't matter (additive blending), and i isn't advanced so the moved one is processed too.
                 particles[i] = particles.back();
                 particles.pop_back();
                 continue;
             }
+            // Semi-implicit Euler: update velocity first, then move with the new velocity
             p.velocity.y -= p.gravity * dt;
-            float keep = 1.0f - p.drag * dt;
+            float keep = 1.0f - p.drag * dt;   // linear drag approximation, clamped so it can't reverse
             if (keep < 0.0f) keep = 0.0f;
             p.velocity = p.velocity * keep;
             p.position += p.velocity * dt;
@@ -151,6 +176,8 @@ public:
         }
     }
 
+    // Write the live particles to this frame's buffer and draw them all in one call.
+    // cameraRight and cameraUp let the vertex shader build quads that always face the camera (billboards).
     void draw(Core* core, PSOManager* psos, ShaderManager* shaders, Matrix& vp,
         Vec3 cameraRight, Vec3 cameraUp)
     {
@@ -161,14 +188,14 @@ public:
         for (int i = 0; i < n; i++)
         {
             Particle& p = particles[i];
-            float t = p.life / p.maxLife;
-            ParticleInstance& inst = mapped[current][i];
+            float t = p.life / p.maxLife;   // 1 at birth -> 0 at death
+            ParticleInstance& inst = mapped[current][i];   // written straight into mapped GPU memory
             inst.position = p.position;
-            inst.size = p.endSize + (p.startSize - p.endSize) * t;
+            inst.size = p.endSize + (p.startSize - p.endSize) * t;   // shrink over its life
             inst.colour[0] = p.r;
             inst.colour[1] = p.g;
             inst.colour[2] = p.b;
-            inst.colour[3] = t;
+            inst.colour[3] = t;   // fade out
         }
 
         D3D12_VERTEX_BUFFER_VIEW view = {};
@@ -183,6 +210,6 @@ public:
         psos->bind(core, PARTICLE_PSO);
         core->getCommandList()->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
         core->getCommandList()->IASetVertexBuffers(0, 1, &view);
-        core->getCommandList()->DrawInstanced(6, n, 0, 0);
+        core->getCommandList()->DrawInstanced(6, n, 0, 0);   // 6 vertices per particle
     }
 };

@@ -1,3 +1,8 @@
+// ============================================================================
+// HudPS.hlsl - HUD pixel shader
+// Outputs the rectangle's flat colour. Transparency (alpha) is handled by the
+// blend state in HudPSO, which mixes it with what's already on screen.
+// ============================================================================
 struct PS_INPUT
 {
     float4 Pos : SV_POSITION;
